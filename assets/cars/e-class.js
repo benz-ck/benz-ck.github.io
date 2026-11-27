@@ -1,6 +1,9 @@
 /* ─────────────────────────────────────────────────────────
    E-Class 구성 페이지 자료 (model.html?m=E-Class)
-   - 트림 구성 · 사양 비교 · 최고출력: MY27 E-Class 제품정보 v4 (2026-09, Specification · Product line-up)
+   - 트림 구성 · 사양 비교 · 최고출력: MY27 E-Class 제품정보 v6 (2026-11, Specification · Product line-up · Change Year Measure)
+     2026-11-27 v6 반영: 전 트림 루프 몰딩 블랙 · 키레스 고 자동 잠금/해제 추가 · E 450 두 트림(에어매틱) 리어 액슬 스티어링 2.5° → 4.5°
+     · E 220 d AVANTGARDE 휠 = 18인치 5 트윈 스포크(카탈로그 R31 사진). v6 표의 E 450 AMG Line 「EXCLUSIVE 패키지」 · AMG E 53 「20"」는
+     같은 문서 Product line-up(AMG Line · 21인치)과 어긋나 자료 오기로 보고 바꾸지 않았다.
    - 토크 · 0→100 · 연비 · 중량 · 크기, 사진 · 휠 · 시트 · 우드 · 색상: E-Class 카탈로그(2025-12-23, 26년식) · AMG E-Class 카탈로그(2025-12-17)
      (27년식과 엔진이 같다. 휠 · 서스펜션 구성이 인증 차량과 다른 트림은 연비 · 중량을 비워 둔다)
    - 가격: 2026-11-16 공식 가격표. E 200 두 트림은 10-27판부터 27년식 가격이 나왔다(26년식과 같은 금액)
@@ -14,8 +17,8 @@ CARS["E-Class"] = (function(){
     name: "E-Class",
     badge: "27년식 The new E-Class",
     tagline: "가장 많이 찾으시는 비즈니스 세단.<br>E 200부터 AMG E 53 HYBRID까지 10트림을 한눈에.",
-    asof: "MY27 제품정보 2026년 9월",
-    source: "MY27 E-Class 제품정보(2026년 9월) · E-Class 카탈로그(2025년 12월, 26년식) · AMG E-Class 카탈로그(2025년 12월) · 공식 가격표(2026년 11월 16일)",
+    asof: "MY27 제품정보 2026년 11월",
+    source: "MY27 E-Class 제품정보(2026년 11월) · E-Class 카탈로그(2025년 12월, 26년식) · AMG E-Class 카탈로그(2025년 12월) · 공식 가격표(2026년 11월 16일)",
     hero: [P + "hero-1.jpg", P + "hero-2.jpg", P + "hero-3.jpg", P + "hero-4.jpg"],
     bodies: { RWD: "후륜구동", AWD: "4MATIC 사륜구동" },
     lines: { "EXCLUSIVE": P + "line-exclusive.jpg", "AMG Line": P + "line-amg.jpg", "AVANTGARDE": P + "line-avantgarde.jpg", "Mercedes-AMG": P + "line-e53.jpg" },
@@ -27,7 +30,7 @@ CARS["E-Class"] = (function(){
       { id:"e200amg", name:"E 200 AMG Line",            short:"E 200 AMG Line",       body:"RWD", line:"AMG Line",   price:81000000,  row:"27|E 200 AMG Line", alt:["26|E 200 AMG Line"],
         engine:"m254", wheel:"rte", upholstery:"artico", wood:"ash",   highlights:["헤드업 디스플레이", "통풍 시트", "파노라믹 선루프"] },
       { id:"e220d",   name:"E 220 d 4MATIC AVANTGARDE", short:"E 220 d 4M AVANTGARDE", body:"AWD", line:"AVANTGARDE", price:87500000,  row:"27|E 220 d 4M AV", alt:["26|E 220 d 4M"],
-        engine:"om654", wheel:"r10", upholstery:"artico", wood:"ash",  highlights:["헤드업 디스플레이", "통풍 시트", "360° 카메라 주차 패키지"] },
+        engine:"om654", wheel:"r31", upholstery:"artico", wood:"ash",  highlights:["헤드업 디스플레이", "통풍 시트", "360° 카메라 주차 패키지"] },
       { id:"e300ex",  name:"E 300 4MATIC EXCLUSIVE",    short:"E 300 4M EXCLUSIVE",   body:"AWD", line:"EXCLUSIVE",  price:94800000,  row:"27|E 300 4M Exclusive", alt:["26|E 300 4M Exclusive"],
         engine:"m254", wheel:"r97", upholstery:"leather", wood:"maple", highlights:["디지털 라이트", "열 · 소음 차단 글래스", "부메스터® 사운드"] },
       { id:"e300amg", name:"E 300 4MATIC AMG Line",     short:"E 300 4M AMG Line",    body:"AWD", line:"AMG Line",   price:100100000, row:"27|E 300 4M AMG Line", alt:["26|E 300 4M AMG Line"],
@@ -51,14 +54,15 @@ CARS["E-Class"] = (function(){
         ["구동", "후륜구동", "후륜구동", "4MATIC", "4MATIC", "4MATIC", "4MATIC", "4MATIC", "4MATIC", "4MATIC", "AMG 4MATIC+"],
         ["변속기", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "9G-TRONIC", "AMG SPEEDSHIFT TCT 9단"],
         ["서스펜션", "컴포트", "어질리티 컨트롤", "컴포트", "컴포트", "어질리티 컨트롤", "컴포트", "컴포트", "에어매틱", "에어매틱", "AMG 라이드 컨트롤"],
-        ["리어 액슬 스티어링", "-", "-", "-", "-", "-", "-", "-", "2.5°", "2.5°", "2.5°"],
+        ["리어 액슬 스티어링", "-", "-", "-", "-", "-", "-", "-", "4.5°", "4.5°", "2.5°"],
         ["배기 사운드", "-", "스포티 엔진 사운드", "-", "-", "스포티 엔진 사운드", "-", "스포츠 엔진 사운드", "스포츠 엔진 사운드", "-", "AMG 퍼포먼스 사운드"]
       ]},
       { g:"익스테리어", rows:[
         ["외장 디자인", "EXCLUSIVE", "AMG Line", "AVANTGARDE", "EXCLUSIVE", "AMG Line", "EXCLUSIVE", "AMG Line", "AMG Line", "EXCLUSIVE", "Mercedes-AMG"],
-        ["휠", "18인치 5 스포크", "19인치 AMG 5 트윈 스포크", "18인치 5 스포크", "19인치 10 스포크", "19인치 AMG 5 트윈 스포크", "19인치 5 스포크", "20인치", "20인치 AMG 멀티 스포크, 투톤", "20인치 AMG 멀티 스포크", "21인치 AMG 크로스 스포크 단조"],
+        ["휠", "18인치 5 스포크", "19인치 AMG 5 트윈 스포크", "18인치 5 트윈 스포크", "19인치 10 스포크", "19인치 AMG 5 트윈 스포크", "19인치 5 스포크", "20인치", "20인치 AMG 멀티 스포크, 투톤", "20인치 AMG 멀티 스포크", "21인치 AMG 크로스 스포크 단조"],
         ["스페어 타이어", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏", "타이어핏"],
-        ["선루프", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹"]
+        ["선루프", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹", "파노라믹"],
+        ["루프 몰딩", "블랙", "블랙", "블랙", "블랙", "블랙", "블랙", "블랙", "블랙", "블랙", "블랙"]
       ]},
       { g:"라이트 · 글래스", rows:[
         ["헤드램프", "고성능 LED", "고성능 LED", "고성능 LED", "디지털 라이트", "디지털 라이트", "디지털 라이트", "디지털 라이트", "디지털 라이트", "디지털 라이트", "디지털 라이트"],
@@ -102,12 +106,15 @@ CARS["E-Class"] = (function(){
       ]},
       { g:"편의", rows:[
         ["키레스 고 · 핸즈프리 액세스 · 전동 트렁크", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
+        ["키레스 고 자동 잠금 · 해제 (키가 멀어지면 잠김)", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"],
         ["파워 클로징", "-", "-", "-", "-", "-", "-", "S", "S", "S", "S"],
         ["에너자이징 패키지", "-", "-", "-", "-", "-", "-", "S", "S", "S", "S"],
         ["MBUX 인테리어 어시스트", "-", "-", "-", "-", "-", "-", "-", "-", "S", "S"],
         ["공기 청정 패키지", "S", "S", "S", "S", "S", "S", "S", "S", "S", "S"]
       ]}
     ],
+
+    featureNote: "27년식 제품정보 2026년 11월판 기준입니다. 이번 변경으로 <b>전 트림 루프 몰딩이 외장 색상과 관계없이 블랙</b>으로 바뀌었고, 키레스 고에 <b>키를 가진 채 차에서 멀어지면 자동으로 잠기고 다가가면 열리는 기능</b>이 더해졌습니다.",
 
     engineNote: "가솔린 엔진에는 2세대 통합형 스타터 제너레이터(ISG)와 48V 마일드 하이브리드가 들어갑니다. E 350 e 는 플러그인 하이브리드, AMG E 53 은 120kW 모터를 더한 AMG 하이브리드입니다.",
     engines: {
@@ -144,6 +151,7 @@ CARS["E-Class"] = (function(){
 
     wheels: {
       r10: { name:"18인치 5 스포크 경량 알로이 휠", img:P + "wheel-r10.jpg" },
+      r31: { name:"18인치 5 트윈 스포크 경량 알로이 휠", img:P + "wheel-r31.jpg" },
       r97: { name:"19인치 10 스포크 경량 알로이 휠", img:P + "wheel-r97.jpg" },
       r82: { name:"19인치 5 스포크 경량 알로이 휠", img:P + "wheel-r82.jpg" },
       rte: { name:"19인치 AMG 5 트윈 스포크 경량 알로이 휠", img:P + "wheel-rte.jpg" },
