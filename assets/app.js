@@ -32,7 +32,7 @@
     { t:"상담 · 계산기", items:[
       ["quote.html", "견적 요청", "문자 · 카톡으로 바로"],
       ["index.html#booking", "방문 상담 예약", "날짜 · 시간 골라 바로"],
-      ["test-drive.html", "시승 예약", "인천전시장"],
+      ["booking.html?p=%EC%8B%9C%EC%8A%B9#book", "시승 예약", "방문 예약에서 시승 선택"],   /* 11-30 시승 예약 = 방문 예약으로 합침 */
       ["finance.html", "할부 계산기", "월 납입금 · 이자"]
     ]},
     { t:"홍창기 차장", items:[
@@ -972,7 +972,7 @@
           '<div class="fact"><dt>트림</dt><dd>' + f.n + '개</dd></div>' +
         '</dl>' +
         '<div class="phero__cta"><a class="btn btn--white" href="quote.html?m=' + encodeURIComponent(k) + '">' + esc(k) + ' 견적 요청 →</a>' +
-          '<a class="btn btn--line" href="test-drive.html?m=' + encodeURIComponent(k) + '">시승 예약</a>' +
+          '<a class="btn btn--line" href="booking.html?p=%EC%8B%9C%EC%8A%B9&m=' + encodeURIComponent(k) + '#book">시승 · 방문 예약</a>' +   /* 11-30 시승 예약 = 방문 예약 */
           '<a class="btn btn--kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡 상담</a></div>' +
         (k === "Mercedes-Maybach" ? '<div class="cta-band" style="margin-top:22px"><div><h3>마이바흐 S-Class 트림 · 색상 고르기</h3><p>Maybach S 580 · S 580 MANUFAKTUR · S 680 의 사양 비교, 투톤 색상, 시트를 S-Class 페이지에서 함께 보실 수 있습니다.</p></div>' +
           '<div class="acts"><a class="btn btn--white" href="model.html?m=S-Class&amp;t=mb580">마이바흐 구성 보기 →</a></div></div>' : '') +
@@ -1125,7 +1125,7 @@
           (t.highlights ? '<p class="tcard__hl">' + t.highlights.map(function(h){ return '<span>' + esc(h) + '</span>'; }).join("") + '</p>' : '') +
           '<p class="tcard__deal">' + deal + '</p>' +
           '<div class="tcard__acts"><a class="btn btn--kakao" href="quote.html?' + (r ? 'k=' + encodeURIComponent(t.row) : 'm=' + encodeURIComponent(k)) + '">이 트림 견적 요청</a>' +
-          '<a class="btn btn--line" href="test-drive.html?m=' + encodeURIComponent(k) + '">시승 예약</a>' +
+          '<a class="btn btn--line" href="booking.html?p=%EC%8B%9C%EC%8A%B9&m=' + encodeURIComponent(k) + '#book">시승 예약</a>' +
           '<a class="btn btn--line" href="finance.html' + (r ? '?k=' + encodeURIComponent(t.row) : '') + '">할부 계산</a></div></div>';
 
       /* 공통 · 달라지는 점 */
@@ -1240,7 +1240,7 @@
       $("cxSum").innerHTML = '<div class="sum__hd"><p class="sum__k">SELECTED</p><p class="sum__n">' + esc(t.name) + '</p></div>' +
         '<dl>' + lines.map(function(l){ return '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'; }).join("") + '</dl>' +
         '<div class="sum__acts"><a class="btn btn--white" href="quote.html?' + (r ? 'k=' + encodeURIComponent(t.row) : 'm=' + encodeURIComponent(k)) + '&memo=' + encodeURIComponent(memo) + '">이 구성으로 견적 요청 →</a>' +
-        '<a class="btn btn--line" href="test-drive.html?m=' + encodeURIComponent(k) + '&memo=' + encodeURIComponent(memo) + '">시승 예약</a>' +
+        '<a class="btn btn--line" href="booking.html?p=%EC%8B%9C%EC%8A%B9&m=' + encodeURIComponent(k) + '&memo=' + encodeURIComponent(memo) + '#book">시승 · 방문 예약</a>' +   /* 11-30 시승 예약 = 방문 예약 */
         '<a class="btn btn--kakao" href="' + KAKAO + '" target="_blank" rel="noopener">카카오톡 상담</a></div>';
     }
     function pick(i){
@@ -1496,7 +1496,9 @@
     mSel.innerHTML = '<option value="">아직 못 정했어요</option>' + MODEL_CARDS.map(function(c){
       return '<option value="' + esc(c.key) + '">' + esc(c.key) + ' — ' + esc(c.label) + '</option>';
     }).join("");
-    var m0 = qs.get("m"); if (m0 && cardOf(m0)) { mSel.value = m0; var more = form.querySelector(".bk-more"); if (more) more.open = true; }
+    var more = form.querySelector(".bk-more");
+    var m0 = qs.get("m"); if (m0 && cardOf(m0)) { mSel.value = m0; if (more) more.open = true; }
+    var memo0 = qs.get("memo"); if (memo0 && $("bkMemo")) { $("bkMemo").value = memo0.slice(0, 300); if (more) more.open = true; }   /* 구성 페이지에서 고른 트림 · 색상 */
     var p0 = qs.get("p"); if (p0) [].forEach.call(form.querySelectorAll('input[name="purpose"]'), function(r){ if (r.value.replace(/ /g, "") === p0.replace(/ /g, "")) r.checked = true; });
     drawCal(); drawSlots();
 
@@ -1524,6 +1526,8 @@
         row("시간", pickTime ? esc(timeKo(pickTime)) : "아직 · 시간을 골라 주세요", !pickTime) +
         row("목적", esc(purpose()) + (mSel.value ? " · " + esc(mSel.value) : ""), false) +
         row("성함", nm ? esc(nm) + " 님" : "아직 · 성함을 적어 주세요", !nm);
+      var ds = $("bkDockSub");
+      if (ds) ds.textContent = pickTime && nm ? (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + timeKo(pickTime) + " · " + nm + " 님" : "시간과 성함을 먼저 골라 주세요";
     }
     form.addEventListener("input", update);
     form.addEventListener("change", update);
@@ -1534,14 +1538,47 @@
       if (!val("bkName")) { toast("성함을 적어 주세요"); $("bkName").focus(); return false; }
       return true;
     }
-    $("bkSms").addEventListener("click", function(e){
+    /* 11-30 CRO: 버튼을 누른 뒤 — 실제로 「전송」까지 눌러야 도착한다는 안내(문자·카톡 앱은 손님이 보내야 함) */
+    var sendBox = $("bkSms").parentNode, doneBox = document.createElement("div");
+    doneBox.className = "bk-done"; doneBox.id = "bkDone"; doneBox.setAttribute("role", "status"); doneBox.hidden = true;
+    sendBox.parentNode.insertBefore(doneBox, sendBox.nextSibling);
+    function showDone(kind){
+      doneBox.innerHTML = kind === "sms"
+        ? '<b>문자 창에서 「전송」까지 눌러 주세요</b>전송하셔야 예약 요청이 도착합니다. 확인하는 대로 확정 연락드릴게요.'
+        : '<b>카카오톡에서 붙여넣고 「전송」해 주세요</b>처음이시면 「참여하기」를 먼저 누르시고, 입력칸을 길게 눌러 「붙여넣기」 하시면 됩니다.';
+      doneBox.hidden = false;
+      var ds = $("bkDockSub"); if (ds) ds.textContent = kind === "sms" ? "문자 창에서 「전송」까지 눌러 주세요" : "카톡에 붙여넣고 「전송」해 주세요";
+    }
+    function smsHref(){ return "sms:" + TEL + "?&body=" + encodeURIComponent(msg.value); }
+    function sendSms(e){
       if (!need()) { e.preventDefault(); return; }
       update();
-      this.href = "sms:" + TEL + "?&body=" + encodeURIComponent(msg.value);
-    });
+      this.href = smsHref();
+      showDone("sms");
+    }
+    $("bkSms").addEventListener("click", sendSms);
+    /* PC 는 문자를 못 보내는 경우가 많다 — 버튼 순서는 CSS 가 카톡·전화 먼저로, 설명 줄은 여기서 */
+    if (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) {   /* 처음 열 때 한 번만 판단(중간에 안 바뀌게) */
+      document.body.classList.add("bk-pc");
+      var sub = $("bkSms").querySelector(".btn__sub"); if (sub) sub.textContent = "휴대폰에서 누르시면 문자 창이 열려요";
+    }
+    /* 휴대폰: 예약 칸이 보이는데 보내기 버튼은 아직 안 보일 때, 아래 고정 바를 「문자로 예약 보내기」로 */
+    var dock = document.createElement("div");
+    dock.className = "bk-dock";
+    dock.innerHTML = '<a class="btn btn--white" id="bkDockBtn" href="sms:' + TEL + '">문자로 예약 보내기<span class="btn__sub" id="bkDockSub"></span></a>';
+    document.body.appendChild(dock);
+    $("bkDockBtn").addEventListener("click", sendSms);
+    if ("IntersectionObserver" in window) {
+      var inCalc = false, inSend = false, calcBox = form.parentNode;
+      var dockState = function(){ document.body.classList.toggle("bk-docked", inCalc && !inSend); };
+      new IntersectionObserver(function(es){ inCalc = es[es.length - 1].isIntersecting; dockState(); }).observe(calcBox);
+      new IntersectionObserver(function(es){ inSend = es[es.length - 1].isIntersecting; dockState(); }).observe(sendBox);
+    }
+    update();
     $("bkKakao").addEventListener("click", function(e){
       if (!need()) { e.preventDefault(); return; }
       update();
+      showDone("kakao");
       var text = msg.value, done = function(){ toast("예약 내용을 복사했어요. 카톡 창에 붙여넣기 해서 보내 주세요"); };
       try {
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, done);

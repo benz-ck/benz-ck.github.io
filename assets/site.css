@@ -1254,3 +1254,28 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .bkban__grid i.on{background:#7FB2D9;color:#0B1F2A;border-radius:4px;box-shadow:none}
 .bkban__times{width:38%;max-width:132px}
 .bkban__times i{white-space:nowrap;letter-spacing:-.03em}
+
+/* 11-30 CRO — 예약하면 좋은 점 · 리뷰 링크 · 오는 길 · 누른 뒤 안내 · 휴대폰 아래 고정 「문자로 예약 보내기」 */
+.bk-perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));max-width:780px}
+.bk-perks li{padding:13px 16px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.bk-perks b{display:block;font-size:18px;color:#fff;margin-bottom:2px}
+.bk-perks b::before{content:"✓";margin-right:7px;color:var(--sky);font-weight:900}
+.sec__head .bk-perks{margin-top:18px}
+.bk-trust{display:block;margin-top:12px;padding:13px 14px;border-radius:12px;border:1px solid rgba(242,199,102,.35);background:rgba(242,199,102,.07);font-size:16px;font-weight:700;color:var(--gold-2);text-align:center}
+.bk-trust:hover{border-color:var(--gold)}
+.bk-valet{font-weight:700;color:var(--ink-2)}
+.bk-map{display:inline-block;margin-top:6px;font-size:15.5px;font-weight:700;color:var(--sky);border-bottom:1px solid currentColor}
+.bk-done{margin-top:12px;padding:15px 17px;border-radius:14px;border:1px solid rgba(242,199,102,.5);background:rgba(242,199,102,.12);font-size:16px;line-height:1.6;color:var(--ink-2)}
+.bk-done b{display:block;font-size:18px;color:var(--gold-2);margin-bottom:3px}
+/* 휴대폰 손가락: 문자가 가장 쉽다(내용이 채워져 전송만) */
+body:not(.bk-pc) #bkSms{position:relative;overflow:visible}
+body:not(.bk-pc) #bkSms::before{content:"가장 쉬워요";position:absolute;top:-10px;right:12px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#0B1F2A;font-size:12.5px;font-weight:800;line-height:1.5}
+/* PC 마우스: 문자를 못 보내는 경우가 많다 → 카톡 · 전화 먼저 */
+/* (기기 판단은 app.js 가 처음 열 때 한 번 — body.bk-pc) */
+body.bk-pc .bk-res .send #bkKakao{order:-2}body.bk-pc .bk-res .send .btn--line{order:-1}
+.bk-dock{display:none}
+@media(max-width:899px){
+  body.bk-docked .callbar{display:none}
+  body.bk-docked .bk-dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:56;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(9,25,35,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bk-dock .btn{width:100%;min-height:62px;height:auto;flex-direction:column;gap:1px;padding:9px 14px;font-size:19px;white-space:normal;text-align:center}
+}
