@@ -1440,6 +1440,9 @@
     /* 네이버 플레이스 영업시간(11-29 확인): 평일 09:00~19:00 · 토 · 일 10:00~19:00 → 마지막 상담 시작 18:00 */
     function hoursOf(d){ var we = d.getDay() === 0 || d.getDay() === 6; return { open: we ? 10 : 9, last: 18 }; }
     function pad(n){ return (n < 10 ? "0" : "") + n; }
+    /* 11-30 어르신용: 「14:00」 대신 「오후 2시」 */
+    function hourKo(h){ return h < 12 ? "오전 " + h + "시" : h === 12 ? "낮 12시" : "오후 " + (h - 12) + "시"; }
+    function timeKo(t){ return t ? hourKo(+t.slice(0, 2)) : ""; }
     function slotsOf(d){
       var h = hoursOf(d), out = [], now = new Date(), cut = new Date(now.getTime() + 60 * 60000);
       for (var m = h.open * 60; m <= h.last * 60; m += 60) {   /* 11-29 사용자: 1시간 단위 */
@@ -1473,10 +1476,11 @@
     }
     function drawSlots(){
       var d = pick, h = hoursOf(d), ss = slotsOf(d);
-      $("bkHours").textContent = "(" + (d.getMonth() + 1) + "/" + d.getDate() + " " + DOW[d.getDay()] + " · " + pad(h.open) + ":00~19:00 영업)";
+      $("bkHours").textContent = "(" + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일 · " + hourKo(h.open) + " ~ 오후 7시 영업)";
       if (ss.indexOf(pickTime) < 0) pickTime = "";
       slotBox.innerHTML = ss.map(function(t){
-        return '<button type="button" class="bk-slot' + (t === pickTime ? " is-on" : "") + '" role="radio" aria-checked="' + (t === pickTime) + '" data-t="' + t + '">' + t + '</button>';
+        return '<button type="button" class="bk-slot' + (t === pickTime ? " is-on" : "") + '" role="radio" aria-checked="' + (t === pickTime) + '" data-t="' + t + '" aria-label="' + timeKo(t) + '">' +
+          '<b>' + timeKo(t) + '</b><small>' + t + '</small></button>';
       }).join("");
     }
     dayBox.addEventListener("click", function(e){
@@ -1492,13 +1496,13 @@
     mSel.innerHTML = '<option value="">아직 못 정했어요</option>' + MODEL_CARDS.map(function(c){
       return '<option value="' + esc(c.key) + '">' + esc(c.key) + ' — ' + esc(c.label) + '</option>';
     }).join("");
-    var m0 = qs.get("m"); if (m0 && cardOf(m0)) mSel.value = m0;
+    var m0 = qs.get("m"); if (m0 && cardOf(m0)) { mSel.value = m0; var more = form.querySelector(".bk-more"); if (more) more.open = true; }
     var p0 = qs.get("p"); if (p0) [].forEach.call(form.querySelectorAll('input[name="purpose"]'), function(r){ if (r.value.replace(/ /g, "") === p0.replace(/ /g, "")) r.checked = true; });
     drawCal(); drawSlots();
 
     function val(id){ var el = $(id); return el ? el.value.trim() : ""; }
     function purpose(){ var r = form.querySelector('input[name="purpose"]:checked'); return r ? r.value : ""; }
-    function when(){ var d = pick; return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW[d.getDay()] + ")" + (pickTime ? " " + pickTime : ""); }
+    function when(){ var d = pick; return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW[d.getDay()] + ")" + (pickTime ? " " + timeKo(pickTime) + " (" + pickTime + ")" : ""); }
     function compose(){
       var L = ["[방문 예약 요청] 별주행 벤츠 홈페이지에서 보냅니다", ""];
       L.push("날짜 · 시간: " + when() + (pickTime ? "" : " (시간 미정)"));
@@ -1510,9 +1514,16 @@
       L.push(""); L.push("확정 연락 부탁드립니다.");
       return L.join("\n");
     }
+    /* 11-30 요약 = 고른 것 · 남은 것을 한 줄씩(남은 칸은 「아직」 표시 — 색만으로 알리지 않음) */
     function update(){
       msg.value = compose();
-      sum.innerHTML = '<b>' + esc(when()) + '</b>' + (pickTime ? "" : '<em>시간을 골라 주세요</em>') + '<span>' + esc(purpose()) + (mSel.value ? " · " + esc(mSel.value) : "") + '</span>';
+      var d = pick, nm = val("bkName");
+      function row(k, v, miss){ return '<p class="bk-sum__r' + (miss ? " is-miss" : "") + '"><span>' + k + '</span><b>' + v + '</b></p>'; }
+      sum.innerHTML =
+        row("날짜", esc((d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일"), false) +
+        row("시간", pickTime ? esc(timeKo(pickTime)) : "아직 · 시간을 골라 주세요", !pickTime) +
+        row("목적", esc(purpose()) + (mSel.value ? " · " + esc(mSel.value) : ""), false) +
+        row("성함", nm ? esc(nm) + " 님" : "아직 · 성함을 적어 주세요", !nm);
     }
     form.addEventListener("input", update);
     form.addEventListener("change", update);
@@ -1534,7 +1545,7 @@
       var text = msg.value, done = function(){ toast("예약 내용을 복사했어요. 카톡 창에 붙여넣기 해서 보내 주세요"); };
       try {
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, done);
-        else { msg.select(); document.execCommand("copy"); done(); }
+        else { var pv = msg.closest("details"); if (pv) pv.open = true; msg.select(); document.execCommand("copy"); done(); }
       } catch (x) { done(); }
     });
   })();

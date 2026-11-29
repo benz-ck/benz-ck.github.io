@@ -865,7 +865,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .fld > label,.fld > .lbl{font-size:14px;font-weight:700;color:var(--ink)}
 .fld .opt{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:4px}
 .fld .help{font-size:12.5px;color:var(--muted);line-height:1.6}
-.inp,.sel,.txt{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--panel-2);color:#fff;font-size:16px;outline:none;transition:border-color .2s}
+.inp,.sel,.txt{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--panel-2);color:#fff;font-family:inherit;font-size:16px;outline:none;transition:border-color .2s}
 .txt{height:auto;min-height:110px;padding:14px 16px;line-height:1.6;resize:vertical}
 .inp:focus,.sel:focus,.txt:focus{border-color:var(--sky)}
 .sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -1222,3 +1222,31 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .bk-res .send .btn{height:64px;font-size:19px}
 .bk-res .fine{font-size:14.5px}
 @media(max-width:520px){.bk-cal{padding:12px 8px 10px}.bk-cal__grid{gap:3px}.bk-cal__d{font-size:19px}.bk-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.bk-chip{padding:12px 16px;font-size:17px}}
+
+/* 11-30 예약 화면 다듬기 — 고른 칸은 꽉 찬 하늘색 + ✓(색만으로 알리지 않음) · 시간은 「오후 2시」 · 요약은 한 줄씩 · 보조 글씨 대비 4.5:1 넘게 */
+.bk-chip:has(input:checked){border-color:var(--sky);background:var(--sky);color:#0B1F2A}
+.bk-chip:has(input:checked)::before{content:"✓";margin-right:7px;font-weight:900}
+.bk-slot{display:grid;justify-items:center;gap:2px;padding:13px 0 11px}
+.bk-slot b{font-size:21px;line-height:1.2}
+.bk-slot small{font-size:13.5px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.bk-slot.is-on small{color:#0B1F2A}
+.bk-slot.is-on b::before{content:"✓ "}
+#bkForm .fld .opt,#bkForm .bk-more summary .opt{color:var(--ink-soft)}
+.bk-more{border:1px solid var(--line-strong);border-radius:14px;padding:16px 18px;background:var(--panel-2)}
+.bk-more summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:32px}
+.bk-sum{gap:0;padding:6px 20px}
+.bk-sum__r{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:baseline;gap:10px;padding:11px 0;margin:0;border-top:1px solid rgba(127,178,217,.22)}
+.bk-sum__r:first-child{border-top:0}
+.bk-sum__r span{font-size:15px;font-weight:700;color:var(--ink-soft)}
+.bk-sum .bk-sum__r b{font-size:20px;line-height:1.35}
+.bk-sum__r.is-miss b{font-size:17px;font-weight:700;color:#FFB4A9}
+.bk-res .send .btn{flex-direction:column;gap:1px;height:auto;min-height:64px;padding:10px 16px;white-space:normal;text-align:center}
+.btn__sub{display:block;font-size:13.5px;font-weight:600;opacity:.78}
+.bk-preview{margin-top:14px}
+.bk-preview summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--ink-2);list-style:none;padding:6px 0}
+.bk-preview summary::before{content:"＋ ";color:var(--sky)}.bk-preview[open] summary::before{content:"－ "}
+.bk-preview .msg{margin-top:8px}
+.bk-res .fine{color:var(--ink-soft)}
+/* 「오늘」 글자가 좁은 휴대폰 칸에서 숫자와 겹침 → 숫자 아래로 흐르게 */
+.bk-cal__d.is-today{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.bk-cal__d.is-today::after{position:static;margin-top:2px;font-size:10.5px;line-height:1}
