@@ -19,7 +19,7 @@
 <meta property="og:description" content="6개월 30만원 · 매달 프로모션이 알아서 바뀌는 벤츠 상담 홈페이지를 이름 · 전화 · 카톡만 바꿔 똑같이 만들어 드립니다.">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="별주행 벤츠 상담 홈페이지 첫 화면">
+<meta property="og:image:alt" content="예시 사이트(김민학 부장) 첫 화면">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -32,8 +32,15 @@
 .mk-one{display:grid;gap:clamp(28px,4vw,52px);align-items:center;margin-top:18px}
 @media(min-width:1000px){.mk-one{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 .mk-one h1{margin-top:12px}
-.mk-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(242,199,102,.55);background:rgba(242,199,102,.1);color:var(--gold);font-size:13px;font-weight:800;letter-spacing:-.01em}
-.mk-badge::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.mk-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(242,199,102,.14);color:var(--gold);font-size:clamp(17px,1.8vw,21px);font-weight:800;letter-spacing:-.02em}
+.mk-badge::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gold)}
+.mk-one h1{font-size:clamp(28px,3.4vw,42px)}
+.mk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:18px;padding:16px 22px;border-radius:18px;border:1.5px solid rgba(242,199,102,.6);background:linear-gradient(120deg,rgba(242,199,102,.14),rgba(242,199,102,.03) 70%)}
+.mk-price b{font-size:clamp(36px,4.4vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.1;color:#fff}
+.mk-price b em{font-style:normal;color:var(--gold)}
+.mk-price span{font-size:14px;color:var(--ink-soft)}
+.mk-ex{margin-top:12px;font-size:13px;color:var(--ink-soft);text-align:center}
+.mk-ex a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .mk-pts{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none;counter-reset:mk}
 .mk-pts li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(16,34,44,.75)}
 .mk-pts li::before{counter-increment:mk;content:counter(mk);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#1B1505;background:var(--gold)}
@@ -42,7 +49,7 @@
 .mk-pts a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .mk-need{margin-top:14px;font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
 .mk-need b{color:var(--ink)}
-.mk-shot{position:relative;padding-bottom:12%}
+.mk-shot{position:relative;display:block;padding-bottom:12%}
 .mk-shot img{display:block;height:auto;border-radius:14px;border:1px solid var(--line-strong);box-shadow:0 22px 50px -20px rgba(0,0,0,.8)}
 .mk-shot .pc{width:88%}
 .mk-shot .ph{position:absolute;right:0;bottom:0;width:29%;border-radius:18px}
@@ -60,21 +67,24 @@
         <div>
           <p class="mk-badge">한성자동차 직원 전용</p>
           <h1>내 벤츠 상담 홈페이지, <em>만들어 드려요</em></h1>
-          <p class="phero__lede">지금 보고 계신 이 사이트를 <b>이름 · 전화 · 카톡만 바꿔서</b> 똑같이 만들어 드립니다.</p>
+          <div class="mk-price"><b>6개월 <em>30만원</em></b><span>서버비 · 도메인비 따로 없어요 · 관리는 제가 합니다</span></div>
+          <p class="phero__lede">제 사이트를 <b>이름 · 전화 · 카톡만 바꿔서</b> 똑같이 만들어 드립니다.</p>
           <ol class="mk-pts">
             <li><div><b>매달 알아서 바뀝니다</b><span>이달 프로모션 · 차종별 할인 · 최종가. 제가 고치면 1시간 안에 같이 바뀌어요.</span></div></li>
-            <li><div><b>상담에 필요한 건 다 있어요</b><span><a href="finance.html">할부 계산기</a> · <a href="models.html">모델 비교</a> · <a href="mou.html">MOU 조회</a> · <a href="quote.html">견적 요청</a> · <a href="booking.html">방문 예약</a>. 문의는 본인 문자 · 카톡으로 바로 와요.</span></div></li>
-            <li><div><b>6개월 30만원</b><span>서버비 · 도메인비 따로 없어요. 관리는 제가 합니다.</span></div></li>
+            <li><div><b>상담에 필요한 건 다 있어요</b><span><a href="https://benz-kimminhak.github.io/finance.html" target="_blank" rel="noopener">할부 계산기</a> · <a href="https://benz-kimminhak.github.io/models.html" target="_blank" rel="noopener">모델 비교</a> · <a href="https://benz-kimminhak.github.io/mou.html" target="_blank" rel="noopener">MOU 조회</a> · <a href="https://benz-kimminhak.github.io/quote.html" target="_blank" rel="noopener">견적 요청</a> · <a href="https://benz-kimminhak.github.io/booking.html" target="_blank" rel="noopener">방문 예약</a>. 문의는 본인 문자 · 카톡으로 바로 와요.</span></div></li>
           </ol>
           <p class="mk-need"><b>준비물</b> 이름 · 직함 · 전시장 · 전화 · 카톡 오픈채팅 주소 · 상반신 사진 1장</p>
           <div class="phero__cta">
             <a class="btn btn--kakao" href="https://open.kakao.com/o/s35suoRh" target="_blank" rel="noopener">카톡으로 문의하기</a>
-            <a class="btn btn--line" href="index.html">이 사이트 둘러보기 →</a>
+            <a class="btn btn--line" href="https://benz-kimminhak.github.io/index.html" target="_blank" rel="noopener">예시 사이트 보기 ↗</a>
           </div>
         </div>
-        <div class="mk-shot">
-          <img class="pc" src="images/make/home_pc.jpg" width="1440" height="900" alt="PC 첫 화면 — 이달 할인, 최종가, 구매 혜택, 상담사 소개">
-          <img class="ph" src="images/make/home_m.jpg" width="780" height="1688" alt="휴대폰 첫 화면">
+        <div>
+          <a class="mk-shot" href="https://benz-kimminhak.github.io/index.html" target="_blank" rel="noopener" aria-label="예시 사이트 열기 — 김민학 부장">
+            <img class="pc" src="images/make/ex_pc.jpg" width="1440" height="900" alt="예시 사이트 PC 첫 화면 — 김민학 부장, 이달 할인과 최종가">
+            <img class="ph" src="images/make/ex_m.jpg" width="780" height="1688" alt="예시 사이트 휴대폰 첫 화면">
+          </a>
+          <p class="mk-ex">실제 예시 · <a href="https://benz-kimminhak.github.io/index.html" target="_blank" rel="noopener">김민학 부장 사이트 ↗</a></p>
         </div>
       </div>
       <p class="p-foot">한성자동차 직원분만 신청하실 수 있습니다 · 무료 깃허브 페이지라 입력하신 이름 · 전화 · 카톡은 저장소에도 공개됩니다.</p>
