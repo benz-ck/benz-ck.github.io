@@ -1432,7 +1432,7 @@
     box.innerHTML = h + '</span>';
   })();
 
-  /* ═════════════ 방문 상담 예약 (booking.html) — 2026-11-29 · 날짜 · 30분 시간 칸을 골라 문자 · 카톡으로 요청(서버 없음) ═════════════ */
+  /* ═════════════ 방문 상담 예약 (booking.html) — 2026-11-29 · 날짜 · 1시간 시간 칸을 골라 문자 · 카톡으로 요청(서버 없음) ═════════════ */
   (function bookingPage(){
     var form = $("bkForm");
     if (!form) return;
@@ -1442,38 +1442,48 @@
     function pad(n){ return (n < 10 ? "0" : "") + n; }
     function slotsOf(d){
       var h = hoursOf(d), out = [], now = new Date(), cut = new Date(now.getTime() + 60 * 60000);
-      for (var m = h.open * 60; m <= h.last * 60; m += 30) {
+      for (var m = h.open * 60; m <= h.last * 60; m += 60) {   /* 11-29 사용자: 1시간 단위 */
         var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60);
         if (t > cut) out.push(pad(Math.floor(m / 60)) + ":" + pad(m % 60));
       }
       return out;
     }
-    var days = [], base = new Date(); base.setHours(0, 0, 0, 0);
-    for (var i = 0; days.length < 14 && i < 16; i++) {
-      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-      if (slotsOf(d).length) days.push(d);
-    }
+    /* 11-29 날짜 = 한 달 달력(‹ › 로 넘김) · 고를 수 있는 날 = 상담 시간이 남은 첫날부터 60일 */
+    var base = new Date(); base.setHours(0, 0, 0, 0);
+    var minDay = new Date(base.getTime()); while (!slotsOf(minDay).length) minDay.setDate(minDay.getDate() + 1);
+    var maxDay = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 60);
     var dayBox = $("bkDays"), slotBox = $("bkSlots"), mSel = $("bkModel"), msg = $("bkMsg"), sum = $("bkSum");
-    var pickDay = 0, pickTime = "";
-    dayBox.innerHTML = days.map(function(d, k){
-      var today = d.getTime() === base.getTime(), we = d.getDay() === 0 ? " is-sun" : d.getDay() === 6 ? " is-sat" : "";
-      return '<button type="button" class="bk-day' + we + '" role="radio" aria-checked="false" data-i="' + k + '">' +
-        '<small>' + (today ? "오늘" : DOW[d.getDay()]) + '</small><b>' + d.getDate() + '</b><i>' + (d.getMonth() + 1) + '월</i></button>';
-    }).join("");
+    var pick = new Date(minDay.getTime()), pickTime = "";
+    var viewY = pick.getFullYear(), viewM = pick.getMonth();
+    function same(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+    function drawCal(){
+      var first = new Date(viewY, viewM, 1), n = new Date(viewY, viewM + 1, 0).getDate();
+      var canPrev = new Date(viewY, viewM, 0) >= minDay, canNext = new Date(viewY, viewM + 1, 1) <= maxDay;
+      var h = '<div class="bk-cal__head"><button type="button" class="bk-cal__nav" data-nav="-1" aria-label="이전 달"' + (canPrev ? "" : " disabled") + '>‹</button>' +
+        '<b>' + viewY + '년 ' + (viewM + 1) + '월</b>' +
+        '<button type="button" class="bk-cal__nav" data-nav="1" aria-label="다음 달"' + (canNext ? "" : " disabled") + '>›</button></div>' +
+        '<div class="bk-cal__grid">' + DOW.map(function(w, k){ return '<span class="bk-cal__w' + (k === 0 ? " is-sun" : k === 6 ? " is-sat" : "") + '">' + w + '</span>'; }).join("");
+      for (var k = 0; k < first.getDay(); k++) h += '<span></span>';
+      for (var dd = 1; dd <= n; dd++) {
+        var d = new Date(viewY, viewM, dd), off = d < minDay || d > maxDay, wd = d.getDay();
+        h += '<button type="button" class="bk-cal__d' + (wd === 0 ? " is-sun" : wd === 6 ? " is-sat" : "") + (same(d, base) ? " is-today" : "") + (same(d, pick) ? " is-on" : "") + '"' +
+          ' data-d="' + dd + '" role="radio" aria-checked="' + same(d, pick) + '"' + (off ? " disabled" : "") + ' aria-label="' + (viewM + 1) + '월 ' + dd + '일 ' + DOW[wd] + '요일">' + dd + '</button>';
+      }
+      dayBox.innerHTML = h + '</div>';
+    }
     function drawSlots(){
-      var d = days[pickDay], h = hoursOf(d), ss = slotsOf(d);
+      var d = pick, h = hoursOf(d), ss = slotsOf(d);
       $("bkHours").textContent = "(" + (d.getMonth() + 1) + "/" + d.getDate() + " " + DOW[d.getDay()] + " · " + pad(h.open) + ":00~19:00 영업)";
       if (ss.indexOf(pickTime) < 0) pickTime = "";
       slotBox.innerHTML = ss.map(function(t){
         return '<button type="button" class="bk-slot' + (t === pickTime ? " is-on" : "") + '" role="radio" aria-checked="' + (t === pickTime) + '" data-t="' + t + '">' + t + '</button>';
       }).join("");
     }
-    function markDay(){
-      [].forEach.call(dayBox.children, function(b, k){ b.classList.toggle("is-on", k === pickDay); b.setAttribute("aria-checked", k === pickDay); });
-    }
     dayBox.addEventListener("click", function(e){
-      var b = e.target.closest(".bk-day"); if (!b) return;
-      pickDay = +b.dataset.i; markDay(); drawSlots(); update();
+      var nv = e.target.closest(".bk-cal__nav");
+      if (nv && !nv.disabled) { viewM += +nv.dataset.nav; if (viewM < 0) { viewM = 11; viewY--; } if (viewM > 11) { viewM = 0; viewY++; } drawCal(); return; }
+      var b = e.target.closest(".bk-cal__d"); if (!b || b.disabled) return;
+      pick = new Date(viewY, viewM, +b.dataset.d); drawCal(); drawSlots(); update();
     });
     slotBox.addEventListener("click", function(e){
       var b = e.target.closest(".bk-slot"); if (!b) return;
@@ -1484,11 +1494,11 @@
     }).join("");
     var m0 = qs.get("m"); if (m0 && cardOf(m0)) mSel.value = m0;
     var p0 = qs.get("p"); if (p0) [].forEach.call(form.querySelectorAll('input[name="purpose"]'), function(r){ if (r.value.replace(/ /g, "") === p0.replace(/ /g, "")) r.checked = true; });
-    markDay(); drawSlots();
+    drawCal(); drawSlots();
 
     function val(id){ var el = $(id); return el ? el.value.trim() : ""; }
     function purpose(){ var r = form.querySelector('input[name="purpose"]:checked'); return r ? r.value : ""; }
-    function when(){ var d = days[pickDay]; return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW[d.getDay()] + ")" + (pickTime ? " " + pickTime : ""); }
+    function when(){ var d = pick; return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW[d.getDay()] + ")" + (pickTime ? " " + pickTime : ""); }
     function compose(){
       var L = ["[방문 예약 요청] 별주행 벤츠 홈페이지에서 보냅니다", ""];
       L.push("날짜 · 시간: " + when() + (pickTime ? "" : " (시간 미정)"));

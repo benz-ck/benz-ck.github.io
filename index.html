@@ -25,7 +25,7 @@
 <title>별주행 벤츠 홍창기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="assets/site.css?v=261129d">
+<link rel="stylesheet" href="assets/site.css?v=261129f">
 <!-- 네이버 서치어드바이저 「사이트 연관 채널」(2026-10-28) — 루트 페이지의 Person.sameAs 로 블로그·유튜브·인스타그램을 사이트와 묶는다 -->
 <script type="application/ld+json">
 {
@@ -110,7 +110,7 @@
           <span class="cfgban__pic bkban__pic" aria-hidden="true">
             <img src="images/shot-s450-front.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
             <span class="bkban__cal" id="bkBanCal"></span>
-            <span class="bkban__times"><i>10:30</i><i class="is-on">11:00 <b>✓</b></i><i>14:00</i><i>16:30</i></span>
+            <span class="bkban__times"><i>10:00</i><i class="is-on">11:00 <b>✓</b></i><i>14:00</i><i>16:00</i></span>
           </span>
           <span class="cfgban__body">
             <span class="ncard__k">VISIT BOOKING</span>
@@ -150,8 +150,8 @@
               <label class="bk-chip"><input type="radio" name="purpose" value="출고 · 인도">출고 · 인도</label>
               <label class="bk-chip"><input type="radio" name="purpose" value="기타">기타</label>
             </div></div>
-          <div class="fld"><span class="lbl">② 날짜 <span class="opt">(오늘부터 2주)</span></span>
-            <div class="bk-days" id="bkDays" role="radiogroup" aria-label="방문 날짜"></div></div>
+          <div class="fld"><span class="lbl">② 날짜 <span class="opt">(두 달 안에서 골라 주세요)</span></span>
+            <div class="bk-cal" id="bkDays" role="radiogroup" aria-label="방문 날짜"></div></div>
           <div class="fld"><span class="lbl">③ 시간 <span class="opt" id="bkHours"></span></span>
             <div class="bk-slots" id="bkSlots" role="radiogroup" aria-label="방문 시간"></div></div>
           <div class="row2">
@@ -165,7 +165,7 @@
               <textarea class="txt" id="bkMemo" placeholder="함께 오시는 분, 보고 싶은 색상 · 트림, 타고 오실 차(트레이드인) 등"></textarea></div>
           </details>
         </form>
-        <aside class="box result">
+        <aside class="box result bk-res">
           <p class="res__k">예약 요청 내용</p>
           <div class="bk-sum" id="bkSum" aria-live="polite"></div>
           <textarea class="msg" id="bkMsg" readonly aria-label="보낼 내용"></textarea>
@@ -448,7 +448,7 @@
   </div>
 </dialog>
 
-<script src="assets/data.js?v=261129d"></script>
-<script src="assets/app.js?v=261129d"></script>
+<script src="assets/data.js?v=261129f"></script>
+<script src="assets/app.js?v=261129f"></script>
 </body>
 </html>
