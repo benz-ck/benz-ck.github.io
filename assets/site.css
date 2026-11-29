@@ -1250,3 +1250,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 /* 「오늘」 글자가 좁은 휴대폰 칸에서 숫자와 겹침 → 숫자 아래로 흐르게 */
 .bk-cal__d.is-today{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .bk-cal__d.is-today::after{position:static;margin-top:2px;font-size:10.5px;line-height:1}
+/* 11-30 첫 화면 예약 배너도 새 예약 화면에 맞춤 — 시간 「오전 11시」 · 고른 날짜 하늘색 네모 */
+.bkban__grid i.on{background:#7FB2D9;color:#0B1F2A;border-radius:4px;box-shadow:none}
+.bkban__times{width:38%;max-width:132px}
+.bkban__times i{white-space:nowrap;letter-spacing:-.03em}
