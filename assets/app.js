@@ -19,7 +19,8 @@
     ]},
     { t:"신차 · 모델", items:[
       ["lineup.html", "전 차종 모델정보", MODEL_CARDS.length + "개 차종"],
-      ["models.html", "모델 비교", "차종 2~3개 나란히"]
+      ["models.html", "모델 비교", "차종 2~3개 나란히"],
+      ["https://www.mercedes-benz.co.kr/passengercars/models.html?filters=", "내 차량 만들기 ↗", "벤츠코리아 공식 · 색상 · 휠 · 옵션"]
     ]},
     /* 차종별 트림 구성 페이지(model.html?m=…) — 2열 목록 */
     { t:"차종별 트림 · 사양 · 색상", grid:true, items:[
@@ -40,9 +41,11 @@
   ];
   /* 상단 메뉴 — 세 번째 값은 메뉴 색(site.css .nl--*) */
   var TOPLINKS = [
-    ["promotion.html", MON + " 프로모션", "red"], ["benefit.html", "추가 혜택", "gold"], ["lineup.html", "전 차종 모델정보", "teal"],
+    ["promotion.html", MON + " 프로모션", "red"], ["https://www.mercedes-benz.co.kr/passengercars/models.html?filters=", "내 차량 만들기", "silver"], ["benefit.html", "추가 혜택", "gold"], ["lineup.html", "전 차종 모델정보", "teal"],
     ["models.html", "모델 비교", "sky"], ["finance.html", "할부 계산기", "green"], ["quote.html", "견적 요청", "violet"]
   ];
+  /* 바깥 주소(벤츠코리아 공식 컨피규레이터 등)는 새 탭 + ↗ 표시 — 2026-11-29 */
+  function ext(href){ return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""; }
   function isHere(href){
     var file = href.split("#")[0].split("?")[0];
     if (file !== HERE || href.indexOf("#") >= 0) return false;
@@ -61,7 +64,7 @@
           '<span class="brand__mark">별주행<i>벤츠</i></span>' +
           '<span class="brand__sub">메르세데스-벤츠 공식딜러 한성자동차<br><b>인천전시장 홍창기 차장</b></span></a>' +
         '<div class="nav__links">' + TOPLINKS.map(function(l){
-          return '<a class="nl--' + l[2] + (isHere(l[0]) ? ' is-active" aria-current="page"' : '"') + ' href="' + l[0] + '">' + l[1] + '</a>';
+          return '<a class="nl--' + l[2] + (isHere(l[0]) ? ' is-active" aria-current="page"' : '"') + ' href="' + l[0] + '"' + ext(l[0]) + '>' + l[1] + (ext(l[0]) ? '<span class="nl__ext" aria-hidden="true">↗</span>' : '') + '</a>';
         }).join("") + '</div>' +
         '<div class="nav__right">' +
           '<a class="yt" href="' + YT + '" target="_blank" rel="noopener" aria-label="유튜브 별주행 벤츠 구독">' + YT_SVG + '<span class="yt__s">구독</span></a>' +
@@ -78,7 +81,7 @@
     var groups = '<div class="dgrp dgrp--toc" id="dtoc" hidden></div>' +
       MENU.map(function(g){
         return '<div class="dgrp' + (g.grid ? ' dgrp--grid' : '') + '"><p class="dgrp__t">' + g.t + '</p>' + g.items.map(function(it){
-          return '<a href="' + it[0] + '"' + (isHere(it[0]) ? ' class="is-here" aria-current="page"' : '') + ' data-close>' +
+          return '<a href="' + it[0] + '"' + ext(it[0]) + (isHere(it[0]) ? ' class="is-here" aria-current="page"' : '') + ' data-close>' +
             it[1] + (it[2] ? '<small>' + it[2] + '</small>' : '') + '</a>';
         }).join("") + '</div>';
       }).join("");

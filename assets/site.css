@@ -112,7 +112,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .nav__links a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
 .nav__links a:hover{color:#fff;background:color-mix(in srgb,var(--c) 16%,transparent)}
 .nav__links a.is-active{color:#fff;background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
-.nav__links .nl--red{--c:#FF7B72}.nav__links .nl--gold{--c:var(--gold)}.nav__links .nl--sky{--c:#8EC5FF}.nav__links .nl--green{--c:var(--green)}.nav__links .nl--violet{--c:var(--violet)}.nav__links .nl--teal{--c:var(--teal)}
+.nav__links .nl--red{--c:#FF7B72}.nav__links .nl--gold{--c:var(--gold)}.nav__links .nl--sky{--c:#8EC5FF}.nav__links .nl--green{--c:var(--green)}.nav__links .nl--violet{--c:var(--violet)}.nav__links .nl--teal{--c:var(--teal)}.nav__links .nl--silver{--c:#D7DEE6}
 .nav__right{display:flex;align-items:center;gap:8px;margin-left:auto}
 .nav__links + .nav__right{margin-left:12px}
 .yt{
@@ -128,6 +128,9 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .nav__links a{white-space:nowrap}
 /* 메뉴가 보이는 중간 폭(1120~1359px)은 로고 옆 소개 줄을 접어 한 줄로 */
 @media(min-width:1120px) and (max-width:1519px){.brand__sub{display:none}.nav__links{gap:0}.nav__links a{padding:8px 10px}}
+/* 11-29 「내 차량 만들기」로 메뉴 7개 — 1120~1399px 에서 오른쪽 버튼이 밀려 잘리지 않게 글자 줄임 */
+@media(min-width:1120px) and (max-width:1399px){.nav__links{font-size:13.5px}.nav__links a{padding:8px 7px;gap:5px}
+  .nav .yt,.nav .tel-btn{width:38px;padding:0;justify-content:center}.yt__s,.tel-btn__s{display:none}.nav .kk-l{display:none}.nav .kk-s{display:inline}}
 /* 휴대폰 첫째 줄 — 구독 · 전화상담 · 카카오톡 상담 · 메뉴를 한 줄에. 좁을수록 구독은 아이콘만, 「카톡 상담」 */
 @media(max-width:639px){
   .nav__right{gap:6px}
@@ -284,6 +287,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .ncard__ic svg{width:26px;height:26px}
 .ncard__ic--naver{background:#03C75A;color:#fff}
 .ncard__ic--naver svg{width:22px;height:22px}
+.nl__ext{font-size:11px;opacity:.75;margin-left:-3px}
 .ncard__k{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--sky)}
 .ncard__t{font-size:14.5px;font-weight:700;line-height:1.35;margin-top:2px}
 .ncard__go{color:var(--sky);font-size:18px}
@@ -1123,3 +1127,18 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .rule i.one{background:rgba(242,199,102,.16);color:var(--gold)}
 .rule span a,.phero__lede a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .rule span b{display:inline;font-size:inherit}
+
+/* 11-29 「내 차량 만들기」 배너(첫 화면 오른쪽) — 색상 4가지 사진이 번갈아 */
+.cfgban{display:block;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(215,222,230,.35);background:#000;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}
+.cfgban:hover{transform:translateY(-2px);border-color:rgba(215,222,230,.7)}
+.cfgban__pic{position:relative;display:block;aspect-ratio:2/1;background:#000}
+.cfgban__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;animation:cfgfade 12s infinite}
+.cfgban__pic img:nth-child(2){animation-delay:3s}.cfgban__pic img:nth-child(3){animation-delay:6s}.cfgban__pic img:nth-child(4){animation-delay:9s}
+@keyframes cfgfade{0%{opacity:0}5%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+.cfgban__dots{position:absolute;right:12px;bottom:10px;display:flex;gap:6px}
+.cfgban__dots i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.cfgban__body{display:block;padding:12px 16px 14px;background:linear-gradient(180deg,#05080c,#0d1a28)}
+.cfgban__t{display:block;font-size:16.5px;font-weight:800;margin-top:3px}
+.cfgban__go{color:var(--sky);font-size:15px;margin-left:2px}
+.cfgban__d{display:block;font-size:13px;color:rgba(255,255,255,.72);margin-top:2px}
+@media(prefers-reduced-motion:reduce){.cfgban__pic img{animation:none}.cfgban__pic img:first-child{opacity:1}}
