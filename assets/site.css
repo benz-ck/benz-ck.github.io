@@ -110,11 +110,15 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .nav__links{display:none;gap:4px;margin-left:auto;font-size:14.5px}
 .nav__links a{--c:var(--sky);position:relative;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
   color:color-mix(in srgb,var(--c) 82%,#fff);font-weight:600;transition:color .2s,background .2s,box-shadow .2s}
-.nav__links a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
-.nav__links a:hover{color:#fff;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.nav__links a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);transition:background .2s,box-shadow .2s}
 .nav__links a.is-active{color:#fff;background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
 /* 11-30 색 정돈: 메뉴 점은 은색 하나로, 이달 프로모션만 금색 */
 .nav__links a{--c:#B9C4CC}.nav__links .nl--red{--c:var(--gold)}
+/* 11-30 누르기 전에 알려 주기 — 마우스를 올리면 점 · 글자 · 테두리가 하늘색(로고 「벤츠」 계열)으로. 키보드 Tab 도 같게, 휴대폰은 누르는 순간 */
+@media(hover:hover){
+  .nav__links a:hover{--c:var(--mbm);color:#D6EBFF;background:color-mix(in srgb,var(--mbm) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mbm) 65%,transparent)}
+}
+.nav__links a:focus-visible,.nav__links a:active{--c:var(--mbm);color:#D6EBFF;background:color-mix(in srgb,var(--mbm) 24%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mbm) 70%,transparent);outline:none}
 .nav__right{display:flex;align-items:center;gap:8px;margin-left:auto}
 .nav__links + .nav__right{margin-left:12px}
 .yt{
@@ -127,6 +131,15 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .tel-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#fff;color:var(--bg);font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s,transform .2s}
 .tel-btn:hover{background:#E8EEF2;transform:translateY(-1px)}
 .tel-btn svg{width:15px;height:15px}
+/* 11-30 오른쪽 단추도 마우스를 올리면 색이 바뀌게 — 구독 빨강 · 전화 하늘색 · 카톡 진한 노랑 · 메뉴 하늘색 */
+@media(hover:hover){
+  .nav .yt:hover{background:rgba(230,0,18,.22);border-color:#FF2D3A}
+  .nav .tel-btn:hover{background:var(--mbm)}
+  .nav .btn--kakao:hover{filter:none;background:#FFCC00;box-shadow:0 0 0 3px rgba(254,229,0,.35)}
+  .burger:hover{border-color:var(--mbm);background:color-mix(in srgb,var(--mbm) 24%,transparent)}
+}
+.nav .yt:focus-visible,.nav .tel-btn:focus-visible,.nav .btn--kakao:focus-visible,.burger:focus-visible{outline:2px solid var(--mbm);outline-offset:2px}
+.burger{transition:background .2s,border-color .2s}
 .nav__links a{white-space:nowrap}
 /* 메뉴가 보이는 중간 폭(1120~1359px)은 로고 옆 소개 줄을 접어 한 줄로 */
 @media(min-width:1120px) and (max-width:1519px){.brand__sub{display:none}.nav__links{gap:0}.nav__links a{padding:8px 10px}}
