@@ -25,7 +25,7 @@
 <title>별주행 벤츠 홍창기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="assets/site.css?v=261129a">
+<link rel="stylesheet" href="assets/site.css?v=261129d">
 <!-- 네이버 서치어드바이저 「사이트 연관 채널」(2026-10-28) — 루트 페이지의 Person.sameAs 로 블로그·유튜브·인스타그램을 사이트와 묶는다 -->
 <script type="application/ld+json">
 {
@@ -105,6 +105,19 @@
             <span class="cfgban__d">색상 · 휠 · 옵션 직접 골라 보기</span>
           </span>
         </a>
+        <!-- 11-29 방문 상담 예약 배너 — 출고장 실차 사진 + 달력 · 시간 칸 그림(달력은 app.js bookBanner 가 오늘 기준으로 그림) -->
+        <a class="cfgban bkban" href="#booking" aria-label="방문 상담 예약 — 날짜와 시간을 골라 바로 요청">
+          <span class="cfgban__pic bkban__pic" aria-hidden="true">
+            <img src="images/shot-s450-front.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+            <span class="bkban__cal" id="bkBanCal"></span>
+            <span class="bkban__times"><i>10:30</i><i class="is-on">11:00 <b>✓</b></i><i>14:00</i><i>16:30</i></span>
+          </span>
+          <span class="cfgban__body">
+            <span class="ncard__k">VISIT BOOKING</span>
+            <span class="cfgban__t">방문 상담 예약 <span class="cfgban__go" aria-hidden="true">→</span></span>
+            <span class="cfgban__d">날짜 · 시간 골라 바로 요청 · 확인 후 확정 연락</span>
+          </span>
+        </a>
         <a class="ncard" href="https://blog.naver.com/benz-ck" target="_blank" rel="noopener">
           <span class="ncard__ic ncard__ic--naver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.27 3.5v8.56L7.98 3.5H3.5v17h4.23v-8.56l8.29 8.56h4.48v-17z"/></svg></span>
           <span><span class="ncard__k">NAVER BLOG</span><span class="ncard__t" style="display:block">홍창기 차장 블로그<br>실차 소개 · 출고 후기 · 이달의 조건</span></span>
@@ -118,6 +131,56 @@
       </aside>
     </div>
   </header>
+
+  <!-- 11-29 방문 상담 예약(첫 화면) — booking.html 과 같은 칸 · app.js bookingPage() -->
+  <section class="sec bk-home" id="booking" data-toc="방문 상담 예약">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="sec__eyebrow">Visit Booking</p>
+        <h2 class="sec__title">방문 상담 <em>예약</em></h2>
+        <p class="sec__note">날짜와 시간을 고르시면 예약 요청이 문자나 카카오톡으로 홍창기 차장에게 바로 전달됩니다. 확인하고 확정 연락을 드립니다.</p>
+      </div>
+      <div class="calc">
+        <form class="box form" id="bkForm" onsubmit="return false">
+          <div class="fld"><span class="lbl">① 방문 목적</span>
+            <div class="bk-chips" role="radiogroup" aria-label="방문 목적">
+              <label class="bk-chip"><input type="radio" name="purpose" value="구매 상담" checked>구매 상담</label>
+              <label class="bk-chip"><input type="radio" name="purpose" value="시승">시승</label>
+              <label class="bk-chip"><input type="radio" name="purpose" value="견적 · 할인 조건">견적 · 할인 조건</label>
+              <label class="bk-chip"><input type="radio" name="purpose" value="출고 · 인도">출고 · 인도</label>
+              <label class="bk-chip"><input type="radio" name="purpose" value="기타">기타</label>
+            </div></div>
+          <div class="fld"><span class="lbl">② 날짜 <span class="opt">(오늘부터 2주)</span></span>
+            <div class="bk-days" id="bkDays" role="radiogroup" aria-label="방문 날짜"></div></div>
+          <div class="fld"><span class="lbl">③ 시간 <span class="opt" id="bkHours"></span></span>
+            <div class="bk-slots" id="bkSlots" role="radiogroup" aria-label="방문 시간"></div></div>
+          <div class="row2">
+            <div class="fld"><label for="bkName">성함</label><input class="inp" id="bkName" autocomplete="name" placeholder="성함을 적어 주세요"></div>
+            <div class="fld"><label for="bkPhone">연락처 <span class="opt">(선택)</span></label><input class="inp" id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="문자로 보내시면 안 적으셔도 돼요"></div>
+          </div>
+          <details class="bk-more">
+            <summary>관심 차종 · 요청 사항 더 적기 <span class="opt">(선택)</span></summary>
+            <div class="fld"><label for="bkModel">관심 차종 <span class="opt">(선택)</span></label><select class="sel" id="bkModel"></select></div>
+              <div class="fld"><label for="bkMemo">요청 사항 <span class="opt">(선택)</span></label>
+              <textarea class="txt" id="bkMemo" placeholder="함께 오시는 분, 보고 싶은 색상 · 트림, 타고 오실 차(트레이드인) 등"></textarea></div>
+          </details>
+        </form>
+        <aside class="box result">
+          <p class="res__k">예약 요청 내용</p>
+          <div class="bk-sum" id="bkSum" aria-live="polite"></div>
+          <textarea class="msg" id="bkMsg" readonly aria-label="보낼 내용"></textarea>
+          <div class="send">
+            <a class="btn btn--white" id="bkSms" href="sms:01031130328">문자로 예약 요청</a>
+            <a class="btn btn--kakao" id="bkKakao" href="https://open.kakao.com/o/s35suoRh" target="_blank" rel="noopener">카카오톡으로 예약 요청 (내용 복사됨)</a>
+            <a class="btn btn--line" href="tel:01031130328">전화로 바로 예약 010-3113-0328</a>
+          </div>
+          <p class="fine">예약은 홍창기 차장이 확인하고 확정 연락을 드리면 완료됩니다. 같은 시간에 다른 상담이 있으면 가까운 시간으로 다시 여쭤볼게요.
+            입력하신 내용은 이 홈페이지에 저장되지 않고, 버튼을 누르실 때 문자나 카카오톡으로만 전달됩니다. 문자 보내기는 휴대폰에서 열립니다.</p>
+          <p class="fine bk-info"><b>한성자동차 인천전시장</b> · 인천광역시 남동구 인주대로 651<br>평일 09:00~19:00 · 토 · 일 10:00~19:00 (명절 휴무는 따로 안내)</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
   <!-- 소개 띠 -->
   <section class="about" aria-label="홍창기 차장 소개">
@@ -354,6 +417,7 @@
             <p class="loc__feat"><i>3</i><span><b>출고 이후까지 한 사람이</b> · 사용법, 서비스센터, 정기점검까지 계속 안내합니다.</span></p>
           </div>
           <div class="loc__btns">
+            <a class="btn btn--gold" href="#booking">방문 예약하기</a>
             <a class="btn btn--white" href="https://map.naver.com/p/search/인천광역시 남동구 인주대로 651" target="_blank" rel="noopener">네이버 지도</a>
             <a class="btn btn--line" href="https://map.kakao.com/?q=인천광역시 남동구 인주대로 651" target="_blank" rel="noopener">카카오맵</a>
             <a class="btn btn--line" href="tel:01031130328">전화 상담</a>
@@ -384,7 +448,7 @@
   </div>
 </dialog>
 
-<script src="assets/data.js?v=261129a"></script>
-<script src="assets/app.js?v=261129a"></script>
+<script src="assets/data.js?v=261129d"></script>
+<script src="assets/app.js?v=261129d"></script>
 </body>
 </html>
