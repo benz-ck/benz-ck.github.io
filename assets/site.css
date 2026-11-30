@@ -141,8 +141,8 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .nav .yt:focus-visible,.nav .tel-btn:focus-visible,.nav .btn--kakao:focus-visible,.burger:focus-visible{outline:2px solid var(--mbm);outline-offset:2px}
 .burger{transition:background .2s,border-color .2s}
 .nav__links a{white-space:nowrap}
-/* 메뉴가 보이는 중간 폭(1120~1359px)은 로고 옆 소개 줄을 접어 한 줄로 */
-@media(min-width:1120px) and (max-width:1519px){.brand__sub{display:none}.nav__links{gap:0}.nav__links a{padding:8px 10px}}
+/* 메뉴가 보이는 중간 폭(1120~1799px)은 로고 옆 소개 줄을 접어 한 줄로 — 11-30 1519→1799: 1520~1775px(1536 노트북 포함)에서 카톡·메뉴 버튼이 잘리던 것 */
+@media(min-width:1120px) and (max-width:1799px){.brand__sub{display:none}.nav__links{gap:0}.nav__links a{padding:8px 10px}}
 /* 11-29 「내 차량 만들기」로 메뉴 7개 — 1120~1399px 에서 오른쪽 버튼이 밀려 잘리지 않게 글자 줄임 */
 @media(min-width:1120px) and (max-width:1399px){.nav__links{font-size:13.5px}.nav__links a{padding:8px 7px;gap:5px}
   .nav .yt,.nav .tel-btn{width:38px;padding:0;justify-content:center}.yt__s,.tel-btn__s{display:none}.nav .kk-l{display:none}.nav .kk-s{display:inline}}
