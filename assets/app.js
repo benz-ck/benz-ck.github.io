@@ -261,7 +261,7 @@
     var box = $("giftCard"), gs = giftsNow(), sp = spromoNow();
     if (!box || !(gs.length || sp)) return;
     box.innerHTML = '<p class="gcard__k">PURCHASE BENEFITS</p><h2 class="gcard__t">구매 혜택 <small>' + (sp ? '특별 할인 · 경품 · 초청' : '출고 고객 경품 · 초청') + '</small></h2>' +
-      '<div class="gcard__list">' + gs.map(function(g){
+      '<div class="gcard__list">' + gs.filter(function(g){ return !g.wide; }).map(function(g){
         return '<a class="gitem gitem--' + g.tone + '" href="benefit.html#gift-' + g.id + '">' +
           '<span class="gitem__img"><img src="' + g.img + '" alt="' + esc(g.alt) + '" width="600" height="340"></span>' +
           '<span class="gitem__txt"><span class="gitem__tag">' + esc(g.tag) + '</span><b class="gitem__h">' + esc(g.head) + '</b>' +
@@ -271,7 +271,17 @@
         '<span class="sp__big"><small>총</small><em>' + esc(sp.big) + '</em><small>할인</small></span>' +
         '<span class="sp__eq">' + sp.parts.map(function(p, n){ return (n ? '<s>+</s>' : '') + '<i>' + esc(p[0]) + ' <b>' + esc(p[1]) + '</b></i>'; }).join("") + '</span>' +
         '<span class="sp__s">' + esc(sp.sub) + '</span></span>' +
-        '<span class="sp__img"><img src="' + sp.img + '" alt="' + esc(sp.alt) + '" width="1400" height="788"></span></a>' : '') + '</div>';
+        '<span class="sp__img"><img src="' + sp.img + '" alt="' + esc(sp.alt) + '" width="1400" height="788"></span></a>' : '') +
+      gs.filter(function(g){ return g.wide; }).map(function(g){   /* 12-01 골든타임 사은품 — 한 줄 전체 · 상품 4장 */
+        return '<a class="gitem gitem--wide gitem--' + g.tone + '" href="benefit.html#gift-' + g.id + '">' +
+          '<span class="gw__txt"><span class="gitem__tag">' + esc(g.tag) + '</span><b class="gw__h">' + esc(g.head) + '</b><span class="gw__s">' + esc(g.sub).replace(/\n/g, '<br>') + '</span></span>' +
+          '<span class="gw__grps">' + g.groups.map(function(name, n){
+            return '<span class="gw__grp"><span class="gw__gl">' + esc(name) + '</span><span class="gw__row">' +
+              g.tiles.slice(n * 2, n * 2 + 2).map(function(t){
+                return '<span class="gw__it"><img src="' + t[0] + '" alt="' + esc(t[1]) + '" width="360" height="270" loading="lazy"><span>' + esc(t[1]) + '</span></span>';
+              }).join('<s>또는</s>') + '</span></span>';
+          }).join("") + '</span></a>';
+      }).join("") + '</div>';
     box.hidden = false;
   })();
 
