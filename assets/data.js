@@ -236,6 +236,17 @@ var GIFTS = [
     notes:["11 · 12월 마이바흐 구매 고객께 일정을 따로 안내해 드립니다"],
     link:["model.html?m=S-Class&t=mb580", "마이바흐 트림 · 가격 보기"] }
 ];
+/* 첫 화면 「구매 혜택」 마이바흐 카드 옆 강조 칸 — 12월 공문 15쪽 「The New S-Class 특별 재구매 프로그램」
+   (12-01 사용자 요청: 취등록세 지원 4% · 재구매 2% · 트레이드인 3% = 총 9% 를 잘 보이게, 27년식 마이바흐 포함).
+   대상은 S 클래스(마이바흐 포함)를 지금 타는 고객뿐 — 조건 줄(sub)을 빼지 말 것. until 이 지나면 저절로 빠진다 */
+var SPROMO = { until:"2026-12-31", href:"model.html?m=S-Class", img:"images/cars/s-class/line-standard.jpg", alt:"27년식 S 클래스",
+  tag:"27년식 S 클래스 · 마이바흐 포함", head:"S 클래스 재구매 특별 할인", big:"9%",
+  parts:[["취등록세 지원", "4%"], ["재구매", "2%"], ["트레이드인", "3%"]],
+  sub:"S 클래스(마이바흐 포함)를 타시던 분 · 트레이드인은 타시던 차를 넘기실 때 · 주유 바우처 50만원 추가" };
+function spromoNow(){
+  var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  return SPROMO && SPROMO.until >= today ? SPROMO : null;
+}
 function giftsNow(){
   var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   return GIFTS.filter(function(g){ return g.until >= today; });

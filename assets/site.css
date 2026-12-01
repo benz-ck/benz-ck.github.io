@@ -325,10 +325,30 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .gitem__h{margin-top:7px;font-size:14px;font-weight:700;line-height:1.35}
 .gitem__s{margin-top:3px;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
 .gitem:hover .gitem__h{color:var(--c)}
+/* 12-01 S 클래스 재구매 총 9% 강조 칸 — 마이바흐 카드 옆 두 칸 */
+.gitem--sp{--c:var(--gold);--cb:rgba(242,199,102,.16);grid-column:span 2;flex-direction:row;border-color:rgba(242,199,102,.6);background:linear-gradient(120deg,rgba(242,199,102,.2),rgba(16,34,44,.94) 58%);box-shadow:0 18px 44px -26px rgba(242,199,102,.55)}
+.sp__txt{flex:1 1 64%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:14px 10px 14px 18px}
+.sp__h{margin-top:8px;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.sp__big{display:flex;align-items:baseline;gap:6px;margin-top:2px;color:var(--gold-2);font-weight:800}
+.sp__big em{font-style:normal;font-size:54px;font-weight:900;letter-spacing:-.04em;line-height:1.02;color:var(--gold);text-shadow:0 2px 18px rgba(242,199,102,.35)}
+.sp__big small{font-size:17px}
+.sp__eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.sp__eq i{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:4px 7px;border-radius:7px;color:var(--ink-2);background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.sp__eq b{color:var(--gold);font-weight:800;font-size:13px}
+.sp__eq s{text-decoration:none;color:var(--gold-soft);font-weight:800}
+.sp__s{margin-top:9px;font-size:11.5px;line-height:1.45;color:var(--ink-soft)}
+.sp__img{flex:0 0 34%;display:flex;align-items:center;background:#EEF0F1;overflow:hidden}
+.sp__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:22% 58%}
+.gitem--sp:hover .sp__h{color:var(--gold)}
+@media(max-width:1199px){.sp__img{flex-basis:30%}.sp__big em{font-size:48px}}
 @media(max-width:640px){
   .gcard__list{grid-template-columns:minmax(0,1fr)}
   .gitem{display:grid;grid-template-columns:132px minmax(0,1fr)}
   .gitem__txt{padding:11px 12px 12px}
+  .gitem--sp{display:flex;flex-direction:column-reverse;grid-column:auto}
+  .sp__img{flex:0 0 auto;height:150px}
+  .sp__img img{object-position:50% 62%}
+  .sp__txt{padding:12px 14px 14px}
 }
 @media(max-width:1039px){
   .hero__side{grid-template-columns:repeat(2,minmax(0,1fr))}

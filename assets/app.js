@@ -258,15 +258,20 @@
 
   /* 첫 화면 할인 TOP 5 아래 「구매 혜택」 — 경품 · 초청 캠페인 상품 사진 카드(data.js GIFTS). 누르면 추가 혜택 페이지의 자세한 안내로 */
   (function renderGiftCard(){
-    var box = $("giftCard"), gs = giftsNow();
-    if (!box || !gs.length) return;
-    box.innerHTML = '<p class="gcard__k">PURCHASE BENEFITS</p><h2 class="gcard__t">구매 혜택 <small>출고 고객 경품 · 초청</small></h2>' +
+    var box = $("giftCard"), gs = giftsNow(), sp = spromoNow();
+    if (!box || !(gs.length || sp)) return;
+    box.innerHTML = '<p class="gcard__k">PURCHASE BENEFITS</p><h2 class="gcard__t">구매 혜택 <small>' + (sp ? '특별 할인 · 경품 · 초청' : '출고 고객 경품 · 초청') + '</small></h2>' +
       '<div class="gcard__list">' + gs.map(function(g){
         return '<a class="gitem gitem--' + g.tone + '" href="benefit.html#gift-' + g.id + '">' +
           '<span class="gitem__img"><img src="' + g.img + '" alt="' + esc(g.alt) + '" width="600" height="340"></span>' +
           '<span class="gitem__txt"><span class="gitem__tag">' + esc(g.tag) + '</span><b class="gitem__h">' + esc(g.head) + '</b>' +
           '<span class="gitem__s">' + esc(g.sub) + '</span></span></a>';
-      }).join("") + '</div>';
+      }).join("") + (sp ? '<a class="gitem gitem--sp" href="' + sp.href + '">' +   /* 12-01 S 클래스 재구매 총 9% 강조 칸 */
+        '<span class="sp__txt"><span class="gitem__tag">' + esc(sp.tag) + '</span><b class="sp__h">' + esc(sp.head) + '</b>' +
+        '<span class="sp__big"><small>총</small><em>' + esc(sp.big) + '</em><small>할인</small></span>' +
+        '<span class="sp__eq">' + sp.parts.map(function(p, n){ return (n ? '<s>+</s>' : '') + '<i>' + esc(p[0]) + ' <b>' + esc(p[1]) + '</b></i>'; }).join("") + '</span>' +
+        '<span class="sp__s">' + esc(sp.sub) + '</span></span>' +
+        '<span class="sp__img"><img src="' + sp.img + '" alt="' + esc(sp.alt) + '" width="1400" height="788"></span></a>' : '') + '</div>';
     box.hidden = false;
   })();
 
