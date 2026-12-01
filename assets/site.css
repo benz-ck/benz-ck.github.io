@@ -550,6 +550,8 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .perk--conq{background:rgba(220,227,232,.1);border:1px solid rgba(220,227,232,.42);color:var(--silver)}
 .perk--memo{background:rgba(242,199,102,.1);border:1px solid rgba(242,199,102,.35);color:var(--gold-2)}
 .perk--nf{background:rgba(142,197,255,.12);border:1px solid rgba(142,197,255,.45);color:var(--mbm)}
+.perk--apr{background:rgba(255,255,255,.05);border:1px solid var(--line-strong);color:var(--ink-2)}
+.perk--mbmk{background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.45);color:var(--teal)}
 .fr__c{text-align:right;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fr__c.cash{color:var(--cash);font-weight:700}
 .fr__c.mbm{color:var(--mbm);font-weight:700}

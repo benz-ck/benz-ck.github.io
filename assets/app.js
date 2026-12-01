@@ -466,6 +466,8 @@
     var perks = [];
     if (r.memo) perks.push('<span class="perk perk--memo">' + esc(r.memo) + '</span>');
     if (r.nf) perks.push('<span class="perk perk--nf">' + nfTxt(r) + ' 무이자</span>');
+    if (r.apr) perks.push('<span class="perk perk--apr">60개월 할부 연 ' + r.apr.toFixed(2) + '%</span>');   /* 12-01 일반 할부 60개월 · 선수 30% */
+    if (r.mbmk) perks.push('<span class="perk perk--mbmk">장기렌트(MBMK) +' + r.mbmk + '%</span>');      /* 12-01 MBMK 장기렌트 추가 할인 */
     if (r.conq) perks.push('<span class="perk perk--conq">타 브랜드 +' + r.conq + '%</span>');
     if (r.ew) perks.push('<span class="perk perk--ew">' + esc((EW_LABEL[r.ew] || "보증연장").replace(/^\+ /, "")) + '</span>');
     /* 휴대폰 한 줄 요약 */
@@ -1127,6 +1129,8 @@
         ? yr + MON + ' 조건 — ' + mixOf(r) + ' 적용 시 최대 할인가 <b>' + manStr(maxOf(r)) + '</b>' + (r.ew ? ' · ' + esc((EW_LABEL[r.ew] || '').replace(/^\+ /, '')) : '')
         : (t.dealNote || MON + ' 프로모션 대상이 아닌 트림입니다. 금융 · 재고 조건은 문의 주세요.');
       if (r && r.nf) deal += ' · 벤츠 금융 <b>' + nfTxt(r) + ' 무이자</b> 할부';
+      if (r && r.apr) deal += ' · 60개월 할부(선수 30%) 연 <b>' + r.apr.toFixed(2) + '%</b>';
+      if (r && r.mbmk) deal += ' · 장기렌트(MBMK)로 하시면 <b>+' + r.mbmk + '%</b> 추가 할인';
       (t.alt || []).forEach(function(kk){
         var a = null; PRICE_ROWS.some(function(x){ return key(x) === kk && (a = x); });
         if (a && a.msrp !== null && tot(a) > 0) deal += '<br>' + a.year + '년식 ' + (r && r.year === a.year ? '' : '재고 ') + '(' + esc(a.trim) + ') — 총 ' + tot(a) + '% · 최대 할인가 <b>' + manStr(maxOf(a)) + '</b>';
@@ -1251,6 +1255,8 @@
       ];
       if (r && r.msrp !== null && tot(r) > 0) lines.push([MON + ' 최대 할인가', manStr(maxOf(r)) + ' (' + mixOf(r) + ')']);
       if (r && r.nf) lines.push(['무이자 할부', nfTxt(r) + ' (선수금은 모델별 상이)']);
+      if (r && r.apr) lines.push(['60개월 할부', '연 ' + r.apr.toFixed(2) + '% (선수금 30%)']);
+      if (r && r.mbmk) lines.push(['장기렌트(MBMK)', '+' + r.mbmk + '% 추가 할인']);
       var memo = car.name + ' 구성: ' + t.name + ' / 외장 ' + (ext ? ext.name : '미정') + ' / 시트 ' + (up.name || '') + (uc.name ? ' ' + uc.name : '');
       $("cxSum").innerHTML = '<div class="sum__hd"><p class="sum__k">SELECTED</p><p class="sum__n">' + esc(t.name) + '</p></div>' +
         '<dl>' + lines.map(function(l){ return '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'; }).join("") + '</dl>' +
