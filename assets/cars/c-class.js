@@ -29,7 +29,7 @@ CARS["C-Class"] = (function(){
       { id:"c200amg", name:"C 200 AMG Line", short:"C 200 AMG Line", body:"SEDAN", line:"AMG Line", price:68300000, row:"26|C 200 AMG Line",
         engine:"m254", wheel:"rsj", upholstery:"amg", wood:"h64", highlights:["어질리티 컨트롤 서스펜션", "스포츠 시트 · 나파 가죽 스티어링 휠", "AMG Line 익스테리어"] },
       { id:"c200se", name:"C 200 AMG Line Special Edition", short:"AMG Line Special Edition", body:"SEDAN", line:"AMG Line", price:66300000, row:"26|C 200 Final Edition",
-        priceNote:"11월 공문 「C 200 Final Edition」 · 가격표 「C 200 Special Edition」과 같은 차",
+        priceNote:"프로모션 공문 「C 200 Final Edition」 · 가격표 「C 200 Special Edition」과 같은 차",
         engine:"m254", wheel:"rsj", upholstery:"amg", wood:"h64", highlights:["헤드업 디스플레이", "어드밴스드 사운드 시스템 (스피커 9개)", "AMG Line 사양 그대로"] }
     ],
 
