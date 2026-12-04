@@ -1304,6 +1304,24 @@
     FIN_PRESETS.forEach(function(p, i){ if (p.rate === 0 && NFI < 0) NFI = i; });
     var NFALT = NFI === 0 ? (FIN_PRESETS.length > 1 ? 1 : -1) : 0;
     var nfBtn = NFI >= 0 ? presets.querySelector('[data-i="' + NFI + '"]') : null, nfEl = $("cNfList");
+    /* 12-05 60개월 빠른 설정은 고른 차의 공문 금리(data.js apr · 선수 30%) — 금리가 없는 차는 꺼지고 직접 설정 */
+    var APRI = -1;
+    FIN_PRESETS.forEach(function(p, i){ if (p.months === 60 && p.rate > 0 && APRI < 0) APRI = i; });
+    var aprBtn = APRI >= 0 ? presets.querySelector('[data-i="' + APRI + '"]') : null;
+    function syncApr(reapply){
+      if (!aprBtn) return;
+      var r = rowByKey(carSel.value), p = FIN_PRESETS[APRI];
+      aprBtn.disabled = !!(r && !r.apr);
+      aprBtn.title = aprBtn.disabled ? "공문에 이 차의 " + p.months + "개월 금리가 없습니다" : "";
+      aprBtn.querySelector("b").textContent = r && r.apr ? p.months + "개월 연 " + r.apr.toFixed(2) + "%" : r ? p.months + "개월 할부" : p.name;
+      aprBtn.querySelector("span").textContent = r && r.apr ? "이 차 금리 · " + p.note + " · 공문 기준"
+        : r ? "이 차는 공문에 " + p.months + "개월 금리가 없어요 · 금리는 상담 때 안내"
+        : "차를 고르면 그 차 금리로 바뀝니다 · " + p.note;
+      if (aprBtn.classList.contains("on")) {
+        if (reapply) applyPreset(APRI);
+        else if (num(rate) !== p.rate) applyPresetMark();
+      } else if (reapply && S.auto && r && r.apr) applyPreset(APRI);   /* 금리 없는 차 때문에 저절로 직접 설정이 됐으면 금리 있는 차에서 되돌림 */
+    }
     function syncNf(){
       var r = rowByKey(carSel.value), ok = !!(r && r.nf);
       if (nfBtn) {
@@ -1329,7 +1347,7 @@
         : '<p class="nfbox__k">' + MON + '은 무이자 할부 대상 차량이 없습니다.</p>';
       nfEl.addEventListener("click", function(e){
         var b = e.target.closest("[data-k]"); if (!b) return;
-        carSel.value = b.dataset.k; setPrice(); syncNf(); if (NFI >= 0) applyPreset(NFI); calc();
+        carSel.value = b.dataset.k; setPrice(); syncNf(); syncApr(false); if (NFI >= 0) applyPreset(NFI); calc();
       });
     }
     function num(el){ return parseFloat(String(el.value).replace(/[^\d.]/g, "")) || 0; }
@@ -1370,24 +1388,31 @@
     function pressMonths(){ [].forEach.call(months.children, function(b){ b.setAttribute("aria-pressed", String(+b.dataset.m === S.months)); }); }
     function pressBasis(){ [].forEach.call(basis.children, function(b){ b.setAttribute("aria-pressed", String(b.dataset.b === S.basis)); }); }
     function applyPreset(i){
+      var r = rowByKey(carSel.value);
+      S.auto = false;
+      if (i === APRI && r && !r.apr) {   /* 공문에 60개월 금리가 없는 차 — 기간 · 선수금만 맞추고 금리는 입력칸 기본값 · 직접 설정 */
+        var q = FIN_PRESETS[i];
+        S.months = q.months; rate.value = rate.defaultValue; downPct.value = q.down; balloonPct.value = 0;
+        pressMonths(); i = -1; S.auto = true;
+      }
       [].forEach.call(presets.children, function(b){ b.classList.toggle("on", +b.dataset.i === i); });
-      if (i < 0) return;
+      if (i < 0) { calc(); return; }
       var p = FIN_PRESETS[i];
-      S.months = p.months; rate.value = p.rate; downPct.value = p.down; balloonPct.value = 0;
+      S.months = p.months; rate.value = i === APRI && r && r.apr ? r.apr : p.rate; downPct.value = p.down; balloonPct.value = 0;
       pressMonths(); calc();
     }
-    carSel.addEventListener("change", function(){ setPrice(); syncNf(); calc(); });
+    carSel.addEventListener("change", function(){ setPrice(); syncNf(); syncApr(true); calc(); });
     basis.addEventListener("click", function(e){ var b = e.target.closest("[data-b]"); if (!b) return; S.basis = b.dataset.b; pressBasis(); setPrice(); calc(); });
     months.addEventListener("click", function(e){ var b = e.target.closest("[data-m]"); if (!b) return; S.months = +b.dataset.m; pressMonths(); applyPresetMark(); calc(); });
     presets.addEventListener("click", function(e){ var b = e.target.closest("[data-i]"); if (b) applyPreset(+b.dataset.i); });
-    function applyPresetMark(){ [].forEach.call(presets.children, function(b){ b.classList.toggle("on", +b.dataset.i === -1); }); }
+    function applyPresetMark(){ S.auto = false; [].forEach.call(presets.children, function(b){ b.classList.toggle("on", +b.dataset.i === -1); }); }
     [price, downPct, rate, balloonPct].forEach(function(el){ el.addEventListener("input", function(){ if (el !== price) applyPresetMark(); calc(); }); });
-    price.addEventListener("input", function(){ if (carSel.value) { carSel.value = ""; basis.closest(".fld").hidden = true; syncNf(); } });
+    price.addEventListener("input", function(){ if (carSel.value) { carSel.value = ""; basis.closest(".fld").hidden = true; syncNf(); syncApr(false); } });
     price.addEventListener("blur", function(){ var v = num(price); price.value = v ? won.format(v) : ""; });
     /* 처음 값 — ?k= 로 차를 받아 오거나 첫 화면 1위 차 */
     var start = qs.get("k") && rowByKey(qs.get("k")) ? qs.get("k") : (DEALS[0] ? key(DEALS[0]) : "");
     carSel.value = start;
-    pressBasis(); setPrice(); applyPreset(FIN_PRESETS.length > 1 ? 1 : 0); syncNf(); calc();
+    pressBasis(); setPrice(); syncApr(false); applyPreset(FIN_PRESETS.length > 1 ? 1 : 0); syncNf(); calc();
   })();
 
   /* ═════════════ 견적 요청 · 시승 예약 (quote.html · test-drive.html) ═════════════ */
