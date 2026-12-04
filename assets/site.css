@@ -146,6 +146,10 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 /* 11-29 「내 차량 만들기」로 메뉴 7개 — 1120~1399px 에서 오른쪽 버튼이 밀려 잘리지 않게 글자 줄임 */
 @media(min-width:1120px) and (max-width:1399px){.nav__links{font-size:13.5px}.nav__links a{padding:8px 7px;gap:5px}
   .nav .yt,.nav .tel-btn{width:38px;padding:0;justify-content:center}.yt__s,.tel-btn__s{display:none}.nav .kk-l{display:none}.nav .kk-s{display:inline}}
+/* 12-05 「벤츠카드결제」로 메뉴 8개 — 넓은 화면은 로고 옆 소개 줄을 2099px 까지 접고, 중간 폭은 글자 · 간격을 조금 더 줄여 오른쪽 버튼이 잘리지 않게 */
+@media(min-width:1800px) and (max-width:2099px){.brand__sub{display:none}.nav__links{gap:0}.nav__links a{padding:8px 10px}}
+@media(min-width:1400px) and (max-width:1799px){.nav__links{font-size:14px}.nav__links a{padding:8px 8px;gap:6px}}
+@media(min-width:1120px) and (max-width:1399px){.nav__links{font-size:13px}.nav__links a{padding:8px 5px;gap:4px}}
 /* 휴대폰 첫째 줄 — 구독 · 전화상담 · 카카오톡 상담 · 메뉴를 한 줄에. 좁을수록 구독은 아이콘만, 「카톡 상담」 */
 @media(max-width:639px){
   .nav__right{gap:6px}

@@ -31,6 +31,7 @@
     ].map(function(x){ return ["model.html?m=" + x[0].replace(/ /g, "%20"), x[1]]; })},
     { t:"상담 · 계산기", items:[
       ["quote.html", "견적 요청", "문자 · 카톡으로 바로"],
+      ["https://mycar.shinhancard.com/adp/ADPFM206N/ADPFM206R01.shc", "벤츠카드결제 ↗", "신한카드 공식 · Mercedes-Benz X 신한카드"],   /* 12-05 사용자 지시 */
       ["index.html#booking", "방문 상담 예약", "날짜 · 시간 골라 바로"],
       ["booking.html?p=%EC%8B%9C%EC%8A%B9#book", "시승 예약", "방문 예약에서 시승 선택"],   /* 11-30 시승 예약 = 방문 예약으로 합침 */
       ["finance.html", "할부 계산기", "월 납입금 · 이자"]
@@ -43,7 +44,8 @@
   /* 상단 메뉴 — 세 번째 값은 메뉴 색(site.css .nl--*) */
   var TOPLINKS = [
     ["promotion.html", MON + " 프로모션", "red"], ["https://www.mercedes-benz.co.kr/passengercars/models.html?filters=", "내 차량 만들기", "silver"], ["benefit.html", "추가 혜택", "gold"], ["lineup.html", "전 차종 모델정보", "teal"],
-    ["models.html", "모델 비교", "sky"], ["finance.html", "할부 계산기", "green"], ["quote.html", "견적 요청", "violet"]
+    ["models.html", "모델 비교", "sky"], ["finance.html", "할부 계산기", "green"], ["quote.html", "견적 요청", "violet"],
+    ["https://mycar.shinhancard.com/adp/ADPFM206N/ADPFM206R01.shc", "벤츠카드결제", "blue"]   /* 12-05 사용자 지시 — 신한카드 공식 「Mercedes Benz X 신한카드」 */
   ];
   /* 바깥 주소(벤츠코리아 공식 컨피규레이터 등)는 새 탭 + ↗ 표시 — 2026-11-29 */
   function ext(href){ return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""; }
