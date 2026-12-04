@@ -39,6 +39,12 @@
     { t:"홍창기 차장", items:[
       ["index.html#reviews", "고객 후기 · 채널"],
       ["index.html#location", "인천전시장 오시는 길"]
+    ]},
+    /* 12-05 사용자 지시 — 「인천전시장 오시는 길」 밑에 딜러 전용 바로가기 3개(새 탭) */
+    { t:"딜러 전용", items:[
+      ["https://vdzsts.i.mercedes-benz.com/", "STS ↗"],
+      ["https://mercedes-benz-asia.my.site.com/MBKoreaLTG/s/", "세일즈포스 ↗"],
+      ["https://management.bookatestdrive.mercedes-benz.com/Account/Login?ReturnUrl=%2F", "전시장시승예약 ↗"]
     ]}
   ];
   /* 상단 메뉴 — 세 번째 값은 메뉴 색(site.css .nl--*) */
