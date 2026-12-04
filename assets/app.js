@@ -1292,13 +1292,46 @@
     priced.forEach(function(r){
       var f = famOf(r);
       if (f !== last) { html += (last ? '</optgroup>' : '') + '<optgroup label="' + esc(f) + '">'; last = f; }
-      html += '<option value="' + esc(key(r)) + '">' + esc(r.trim) + ' (' + r.year + '년식)</option>';
+      html += '<option value="' + esc(key(r)) + '">' + esc(r.trim) + ' (' + r.year + '년식)' + (r.nf ? ' · 무이자' : '') + '</option>';
     });
     carSel.innerHTML = html + (last ? '</optgroup>' : '');
     presets.innerHTML = FIN_PRESETS.map(function(p, i){
       return '<button class="preset" type="button" data-i="' + i + '"><b>' + esc(p.name) + '</b><span>' + esc(p.note) + ' · 공문 기준</span></button>';
     }).join("") + '<button class="preset" type="button" data-i="-1"><b>직접 설정</b><span>기간 · 금리 · 선수금을 바꿔 보세요</span></button>';
     function rowByKey(kk){ for (var i = 0; i < PRICE_ROWS.length; i++) if (key(PRICE_ROWS[i]) === kk) return PRICE_ROWS[i]; return null; }
+    /* 12-05 무이자 빠른 설정은 무이자 차종(data.js nf)을 골랐을 때만 누를 수 있다 + 가능 차종 안내(누르면 계산기에 들어감) */
+    var NFI = -1;
+    FIN_PRESETS.forEach(function(p, i){ if (p.rate === 0 && NFI < 0) NFI = i; });
+    var NFALT = NFI === 0 ? (FIN_PRESETS.length > 1 ? 1 : -1) : 0;
+    var nfBtn = NFI >= 0 ? presets.querySelector('[data-i="' + NFI + '"]') : null, nfEl = $("cNfList");
+    function syncNf(){
+      var r = rowByKey(carSel.value), ok = !!(r && r.nf);
+      if (nfBtn) {
+        nfBtn.disabled = !ok;
+        nfBtn.title = ok ? "" : "무이자 할부 차종을 고르면 누를 수 있습니다";
+        nfBtn.querySelector("span").textContent = ok ? (r.nf !== "24" ? "이 차는 " + nfTxt(r) + "까지 · " : "") + FIN_PRESETS[NFI].note + " · 공문 기준"
+          : r ? "이 차는 무이자 대상이 아닙니다" : "아래 무이자 차종을 고르면 누를 수 있어요";
+        if (!ok && nfBtn.classList.contains("on")) applyPreset(NFALT);
+      }
+      if (nfEl) [].forEach.call(nfEl.querySelectorAll("[data-k]"), function(b){ b.classList.toggle("on", b.dataset.k === carSel.value); });
+    }
+    if (nfEl) {
+      var nfo = [], nfb = {};
+      priced.filter(function(r){ return r.nf; }).forEach(function(r){ var f = famOf(r); if (!nfb[f]) { nfb[f] = []; nfo.push(f); } nfb[f].push(r); });
+      nfEl.innerHTML = nfo.length ? '<p class="nfbox__k">무이자 할부 되는 차종 <small>' + MON + ' 공문 기준 · 누르면 계산기에 들어갑니다</small></p><dl class="nfbox__l">' +
+        nfo.map(function(f){
+          var rs = nfb[f], ms = [];
+          rs.forEach(function(r){ if (ms.indexOf(nfTxt(r)) < 0) ms.push(nfTxt(r)); });
+          return '<div><dt>' + esc(f) + (ms.length === 1 ? '<small>' + ms[0] + '</small>' : '') + '</dt><dd>' + rs.map(function(r){
+            return '<button class="nfbox__c" type="button" data-k="' + esc(key(r)) + '">' + esc(r.trim) + ' · ' + r.year + '년식' + (ms.length > 1 ? ' · ' + nfTxt(r) : '') + '</button>';
+          }).join("") + '</dd></div>';
+        }).join("") + '</dl><p class="nfbox__f">다른 차종은 무이자 버튼이 꺼집니다. 선수금 조건은 모델별로 달라 견적 때 정확히 안내해 드립니다. <a href="benefit.html#ben-nf">차종별 무이자 표 전체 보기 →</a></p>'
+        : '<p class="nfbox__k">' + MON + '은 무이자 할부 대상 차량이 없습니다.</p>';
+      nfEl.addEventListener("click", function(e){
+        var b = e.target.closest("[data-k]"); if (!b) return;
+        carSel.value = b.dataset.k; setPrice(); syncNf(); if (NFI >= 0) applyPreset(NFI); calc();
+      });
+    }
     function num(el){ return parseFloat(String(el.value).replace(/[^\d.]/g, "")) || 0; }
     function setPrice(){
       var r = rowByKey(carSel.value);
@@ -1343,18 +1376,18 @@
       S.months = p.months; rate.value = p.rate; downPct.value = p.down; balloonPct.value = 0;
       pressMonths(); calc();
     }
-    carSel.addEventListener("change", function(){ setPrice(); calc(); });
+    carSel.addEventListener("change", function(){ setPrice(); syncNf(); calc(); });
     basis.addEventListener("click", function(e){ var b = e.target.closest("[data-b]"); if (!b) return; S.basis = b.dataset.b; pressBasis(); setPrice(); calc(); });
     months.addEventListener("click", function(e){ var b = e.target.closest("[data-m]"); if (!b) return; S.months = +b.dataset.m; pressMonths(); applyPresetMark(); calc(); });
     presets.addEventListener("click", function(e){ var b = e.target.closest("[data-i]"); if (b) applyPreset(+b.dataset.i); });
     function applyPresetMark(){ [].forEach.call(presets.children, function(b){ b.classList.toggle("on", +b.dataset.i === -1); }); }
     [price, downPct, rate, balloonPct].forEach(function(el){ el.addEventListener("input", function(){ if (el !== price) applyPresetMark(); calc(); }); });
-    price.addEventListener("input", function(){ if (carSel.value) { carSel.value = ""; basis.closest(".fld").hidden = true; } });
+    price.addEventListener("input", function(){ if (carSel.value) { carSel.value = ""; basis.closest(".fld").hidden = true; syncNf(); } });
     price.addEventListener("blur", function(){ var v = num(price); price.value = v ? won.format(v) : ""; });
     /* 처음 값 — ?k= 로 차를 받아 오거나 첫 화면 1위 차 */
     var start = qs.get("k") && rowByKey(qs.get("k")) ? qs.get("k") : (DEALS[0] ? key(DEALS[0]) : "");
     carSel.value = start;
-    pressBasis(); setPrice(); applyPreset(FIN_PRESETS.length > 1 ? 1 : 0); calc();
+    pressBasis(); setPrice(); applyPreset(FIN_PRESETS.length > 1 ? 1 : 0); syncNf(); calc();
   })();
 
   /* ═════════════ 견적 요청 · 시승 예약 (quote.html · test-drive.html) ═════════════ */
