@@ -478,14 +478,15 @@
     if (r.mbmk) perks.push('<span class="perk perk--mbmk">장기렌트(MBMK) +' + r.mbmk + '%</span>');      /* 12-01 MBMK 장기렌트 추가 할인 */
     if (r.conq) perks.push('<span class="perk perk--conq">타 브랜드 +' + r.conq + '%</span>');
     if (r.ew) perks.push('<span class="perk perk--ew">' + esc((EW_LABEL[r.ew] || "보증연장").replace(/^\+ /, "")) + '</span>');
+    /* 12-05 최대 할인가 앞(위)에 그 트림의 재구매 · 트레이드인 % — 모든 화면 폭(따로 있던 「재구매·트레이드인」 칸은 넓은 화면에서만 보여 뺌) */
+    var xtra = r.ret || r.trade ? '<small class="fr__x">' + (r.ret ? '<span>재구매 ' + r.ret + '%</span>' : '') + (r.trade ? '<span>트레이드인 ' + r.trade + '%</span>' : '') + '</small>' : '';
     /* 휴대폰 한 줄 요약 */
     var m = has
       ? (finAll(r) > 0 ? '<s>' + manStr(r.msrp) + '</s>' : '<span>' + manStr(r.msrp) + (r.from ? ' 부터' : '') + '</span>') +
         (finAll(r) > 0
           ? ' <span class="arrow">→</span> <span class="best">' + manStr(bestOf(r)) + (r.from ? ' 부터' : '') + '</span> <span class="sum">' + finAll(r) + '%</span>' +
             ' <span>(<span class="cash">현금 ' + (r.cashWon ? cashTxt(r) : r.cash) + '</span>' + (r.fin > r.cash ? ' + <span class="mbm">할부 ' + (r.fin - r.cash) + '</span>' : '') + ')</span>'
-          : ' <span>기본 할인 없음</span>') +
-        (r.ret || r.trade ? ' <span>재구매 +' + r.ret + ' · 트레이드인 +' + r.trade + '</span>' : '')
+          : ' <span>기본 할인 없음</span>')
       : '<span>가격 문의</span>' + (t ? ' <span class="sum">총 ' + t + '%</span>' : '');
     return '<div class="fr y' + r.year + (t === 0 ? ' is-dim' : '') + (hit === key(r) ? ' is-hit' : '') + '" data-k="' + esc(key(r)) + '">' +
       '<div class="fr__name"><b>' + esc(r.trim) + yb(r) + '</b><span class="fr__sub">' + esc(sub) + '</span>' +
@@ -496,7 +497,7 @@
       '<span class="fr__c sum">' + (finAll(r) ? finAll(r) + '%' : z) + '</span>' +
       '<span class="fr__c best">' + (has ? won.format(man(bestOf(r))) + from : z) + '</span>' +
       '<span class="fr__c extra">' + (r.ret || r.trade ? '+' + r.ret + ' · +' + r.trade + '%' : z) + '</span>' +
-      '<span class="fr__c max">' + (has ? won.format(man(maxOf(r))) + '<i class="u">만원</i>' + from : z) + '</span>' +
+      '<span class="fr__c max">' + (has ? xtra + won.format(man(maxOf(r))) + '<i class="u">만원</i>' + from : z) + '</span>' +
       '<a class="fr__go" href="quote.html?k=' + encodeURIComponent(key(r)) + '">견적 →</a>' +
       '<div class="fr__m num">' + m + '</div></div>';
   }
