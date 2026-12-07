@@ -39,6 +39,7 @@
       cnt.textContent = "「" + raw + "」 — 리스트에서 찾지 못했어요";
       out.innerHTML = '<div class="mres__none"><b>검색 결과가 없어도 끝이 아니에요.</b>' +
         '<span>계열사 · 자회사 이름으로 등록됐거나, ' + esc(asof) + ' 이후 새로 체결된 곳일 수 있습니다. 회사 이름만 보내 주시면 최신 기준으로 바로 확인해 드립니다.</span>' +
+        '<span>삼성 · LG · 롯데 · SK · KT · CJ 그룹 계열사라면 <a href="group.html?q=' + encodeURIComponent(raw) + '">6개 그룹 계열사 검색</a>에서도 찾아보세요.</span>' +
         '<a class="btn btn--gold" href="quote.html">회사 이름 보내고 확인받기 →</a></div>';
       return;
     }
