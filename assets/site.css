@@ -1379,12 +1379,13 @@ body.bk-pc .bk-res .send #bkKakao{order:-2}body.bk-pc .bk-res .send .btn--line{o
 .gpc__big b,.gdlg__big{font-weight:900;letter-spacing:-.04em;color:#E3E6FF;text-shadow:0 0 28px rgba(150,160,255,.45)}
 .gpc__big b{font-size:58px}
 .gpc__big b i,.gdlg__big i{font-style:normal;font-size:.62em;margin-left:2px}
-.gpc__logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;margin:0;padding:10px 6px;list-style:none;border-radius:14px;
+.gpc__logos{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.95fr) minmax(0,.85fr) minmax(0,.95fr);align-items:center;margin:0;padding:10px 6px;list-style:none;border-radius:14px;
   background:linear-gradient(180deg,#EEF1F6 0%,#C9D0DB 100%);box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
-.gpc__logos li{display:grid;place-items:center;min-height:28px;border-left:1px solid rgba(20,30,60,.16);font-family:"Arial Black",Pretendard,sans-serif;font-weight:900;font-size:12px;letter-spacing:-.01em;white-space:nowrap}
+.gpc__logos li{display:grid;place-items:center;min-height:30px;border-left:1px solid rgba(20,30,60,.16);font-size:14px}
 .gpc__logos li:first-child{border-left:0}
-.wm--ss{color:#1428A0;font-size:9.5px!important;letter-spacing:.04em!important}
-.wm--lg{color:#A50034}.wm--lt{color:#DA291C;font-size:10.5px!important}.wm--sk{color:#EA002C}.wm--kt{color:#111;text-transform:lowercase;font-size:15px!important}.wm--cj{color:#E0362C}
+/* 12-09 그룹 로고 그림(assets/logo/*.svg · 위키미디어 공용) — 칸 글자 크기(em)로 높이를 맞춘다 */
+.gpc__logos img{display:block;width:auto;height:auto;max-width:88%;max-height:var(--h)}
+.gl--ss{--h:1em}.gl--lg{--h:1.45em}.gl--lt{--h:1.15em}.gl--sk{--h:1.75em}.gl--kt{--h:1.45em}.gl--cj{--h:1.75em}
 .gpc__btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:14px;border-radius:14px;background:#B9C3F7;color:#10162E;font-size:17px;font-weight:800;text-decoration:none;transition:background .2s,transform .2s}
 .gpc__btn:hover{background:#CDD4FA;transform:translateY(-1px)}
 .gpc__foot{margin:10px 0 0;text-align:center;font-size:12px;color:rgba(230,234,255,.6)}
@@ -1420,8 +1421,7 @@ body.bk-pc .bk-res .send #bkKakao{order:-2}body.bk-pc .bk-res .send .btn--line{o
 .gdlg__star span{margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.24em;color:#AEB6CC}
 .gdlg__star b{font-size:19px;font-weight:800;color:#E6EAFF}
 .gdlg__panel .gpc__logos{margin-top:28px;padding:16px 10px;border-radius:20px}
-.gdlg__panel .gpc__logos li{min-height:40px;font-size:19px}
-.gdlg__panel .wm--ss{font-size:15px!important}.gdlg__panel .wm--lt{font-size:16px!important}.gdlg__panel .wm--kt{font-size:24px!important}
+.gdlg__panel .gpc__logos li{min-height:46px;font-size:23px}
 .gdlg__lbl{display:block;margin:30px 0 10px;font-size:17px;font-weight:800;color:#E6EAFF}
 .gdlg__box{position:relative}
 .gdlg__q{width:100%;height:64px;padding:0 54px 0 22px;border-radius:16px;border:2px solid #6FD3E8;background:#0D1530;color:#fff;font:inherit;font-size:20px;
@@ -1450,8 +1450,7 @@ body.bk-pc .bk-res .send #bkKakao{order:-2}body.bk-pc .bk-res .send .btn--line{o
   .gdlg__star{display:none}
   .gdlg__k{margin-top:16px}
   .gdlg__panel .gpc__logos{padding:12px 6px;border-radius:14px}
-  .gdlg__panel .gpc__logos li{min-height:30px;font-size:13px}
-  .gdlg__panel .wm--ss{font-size:9.5px!important}.gdlg__panel .wm--lt{font-size:10.5px!important}.gdlg__panel .wm--kt{font-size:16px!important}
+  .gdlg__panel .gpc__logos li{min-height:32px;font-size:14px}
   .gdlg__q{height:56px;font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.gdlg__lights i{animation:none}}
