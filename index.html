@@ -25,7 +25,7 @@
 <title>별주행 벤츠 홍창기</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="assets/site.css?v=261205e">
+<link rel="stylesheet" href="assets/site.css?v=261208a">
 <!-- 네이버 서치어드바이저 「사이트 연관 채널」(2026-10-28) — 루트 페이지의 Person.sameAs 로 블로그·유튜브·인스타그램을 사이트와 묶는다 -->
 <script type="application/ld+json">
 {
@@ -90,6 +90,21 @@
             <p class="pcard__d">한성자동차 인천전시장 · 수입차 17년 · 900대+ 출고</p>
           </figcaption>
         </figure>
+        <!-- 12-08 사진 밑 「6개 그룹 계열사 +7%」 카드 — 「내 회사 확인하기」 = 계열사 검색 창(#grpDlg) · assets/home-grp.js
+             12월 31일이 지나면 저절로 숨는다 · 조건 문구는 group.html(12월임직원 대본)과 같게 -->
+        <section class="gpc" id="grpCard" aria-label="12월 6개 그룹 계열사 임직원 · CEO 특별 할인" hidden>
+          <p class="gpc__xmas"><span aria-hidden="true">🎄</span><b>Merry Christmas</b><span class="gpc__dd js-grp-dday"></span></p>
+          <span class="gpc__pill">12월 임직원 · CEO 특별 혜택</span>
+          <div class="gpc__row">
+            <h3 class="gpc__t">6개 그룹<br>계열사 혜택</h3>
+            <p class="gpc__big"><small>대상 차량 추가 할인</small><b>+7<i>%</i></b></p>
+          </div>
+          <ul class="gpc__logos" aria-label="삼성 · LG · 롯데 · SK · KT · CJ 그룹">
+            <li class="wm--ss">SAMSUNG</li><li class="wm--lg">LG</li><li class="wm--lt">LOTTE</li><li class="wm--sk">SK</li><li class="wm--kt">KT</li><li class="wm--cj">CJ</li>
+          </ul>
+          <a class="gpc__btn" id="grpOpen" href="group.html">내 회사 확인하기 <span aria-hidden="true">→</span></a>
+          <p class="gpc__foot">임직원 · CEO · 12월 7일 ~ 31일 · 조기 종료 가능</p>
+        </section>
         <!-- 11-29 「내 차량 만들기」 배너 — S-Class 색상 4가지가 3초마다 바뀜(벤츠코리아 공식 모델 페이지로) -->
         <a class="cfgban" href="https://www.mercedes-benz.co.kr/passengercars/models.html?filters=" target="_blank" rel="noopener" aria-label="내 차량 만들기 — 벤츠코리아 공식 페이지(새 탭)">
           <span class="cfgban__pic" aria-hidden="true">
@@ -464,8 +479,52 @@
   </div>
 </dialog>
 
+<!-- 12-08 「내 회사 확인하기」 6개 그룹 계열사 검색 창 — 명단(assets/group-data.js)은 창을 처음 열 때 불러온다(home-grp.js) -->
+<dialog class="gdlg" id="grpDlg" aria-labelledby="grpDlgT">
+  <div class="gdlg__in">
+    <p class="gdlg__xmas"><span aria-hidden="true">🎄</span><b>Merry Christmas</b><span class="gdlg__msg">올해 마지막 선물 · <em>계열사 추가 7%</em>는 <strong>12월 31일까지</strong></span><span class="gdlg__dd js-grp-dday"></span></p>
+    <div class="gdlg__panel">
+      <span class="gdlg__lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <button class="gdlg__x" type="button" id="grpDlgX" aria-label="닫기">&#10005;</button>
+      <div class="gdlg__top">
+        <div>
+          <span class="gdlg__pill">12월 임직원 · CEO 특별 혜택</span>
+          <h2 id="grpDlgT">6개 그룹<br>계열사 혜택</h2>
+          <p class="gdlg__k">대상 차량 추가 할인</p>
+          <p class="gdlg__big">+7<i>%</i></p>
+          <p class="gdlg__d">다니시는 회사 이름으로 확인해 보세요.</p>
+        </div>
+        <div class="gdlg__star" aria-hidden="true">
+            <svg viewBox="0 0 200 200" role="presentation">
+              <defs><linearGradient id="gdlgRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FA"/><stop offset=".5" stop-color="#A9B1C2"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="92" fill="none" stroke="url(#gdlgRing)" stroke-width="8"/>
+              <polygon points="100,100 100,12 86.14,92" fill="#F4F6FA"/><polygon points="100,100 100,12 113.86,92" fill="#B8C0CF"/>
+              <polygon points="100,100 176.21,144 113.86,92" fill="#9AA3B4"/><polygon points="100,100 176.21,144 100,116" fill="#D5DAE4"/>
+              <polygon points="100,100 23.79,144 86.14,92" fill="#E9ECF2"/><polygon points="100,100 23.79,144 100,116" fill="#A3ACBD"/>
+            </svg>
+          <span>MERCEDES-BENZ</span><b>벤츠 구매 혜택</b>
+        </div>
+      </div>
+      <ul class="gpc__logos" aria-label="삼성 · LG · 롯데 · SK · KT · CJ 그룹">
+        <li class="wm--ss">SAMSUNG</li><li class="wm--lg">LG</li><li class="wm--lt">LOTTE</li><li class="wm--sk">SK</li><li class="wm--kt">KT</li><li class="wm--cj">CJ</li>
+      </ul>
+      <label class="gdlg__lbl" for="grpDlgQ">다니시는 회사 이름을 넣어 보세요</label>
+      <div class="gdlg__box">
+        <input class="gdlg__q" type="search" id="grpDlgQ" placeholder="예: 하이닉, LG디스" autocomplete="off" enterkeyhint="search">
+        <button class="gdlg__qx" type="button" id="grpDlgQX" aria-label="검색어 지우기" hidden>&#10005;</button>
+      </div>
+      <p class="gdlg__cnt" id="grpDlgCnt" role="status" aria-live="polite">회사 이름 일부만 넣어도 맞는 곳을 보여 드려요.</p>
+      <ul class="mres gdlg__res" id="grpDlgOut"></ul>
+      <p class="gdlg__foot"><b>대상 모델</b> 26 · 27년식 E-Class · 26 · 27년식 GLC(쿠페 포함 · 전기 GLC 제외) · 26년식 GLE(쿠페 포함)<br>
+        12월 7일 ~ 31일 · 한도가 차면 일찍 끝납니다 · 재직 증빙 확인 후 확정 · 공정위 2026년 5월 공개 계열사 기준</p>
+      <a class="gdlg__all" href="group.html">그룹별 계열사 전체 보기 · 적용 조건 →</a>
+    </div>
+  </div>
+</dialog>
+
 <script src="assets/data.js?v=261205e"></script>
 <script src="assets/app.js?v=261207a"></script>
+<script src="assets/home-grp.js?v=261208a"></script>
 <!-- 11-30 네이버 애널리틱스(모든 페이지 끝) — 복제기 build.py 가 다른 사람 사이트에서는 그 사람 번호로 바꾸거나 뺀다 -->
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
