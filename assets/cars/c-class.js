@@ -2,7 +2,7 @@
    C-Class 구성 페이지 자료 (model.html?m=C-Class) — C 200 AVANTGARDE · C 200 AMG Line · C 200 AMG Line Special Edition
    - 트림 구성 · 휠 · 시트 · 트림 · 색상: MY26 C-Class Order Guideline v1 (2025-06) → MY26 C-Class 제품정보 v2 (2026-10)
    - 사양 비교 · 제원, 사진: C-Class 카탈로그(2026-02-04, 26년식) · 어프로치 북(2026-07)
-   - 가격: 2026-11-16 공식 가격표
+   - 가격: 2026-12-10 공식 가격표
    2026-11-25 제품정보 v2 반영: C 200 AMG Line Special Edition(= AMG Line + 헤드업 디스플레이 + 어드밴스드 사운드 시스템) 트림 추가.
      같은 차(KR8)를 11월 공문은 「C 200 Final Edition」, 11-16 가격표는 「C 200 Special Edition」(6,630만원)이라 부른다 → row 는 공문 이름.
      세 트림 공통 변경: USB 패키지 → USB 패키지 플러스 · 키레스 고 패키지 → 컴포트 플러스 패키지 · 디지털 키 전달 준비 → NFC 키카드 준비
@@ -18,7 +18,7 @@ CARS["C-Class"] = (function(){
     badge: "26년식 C-Class",
     tagline: "E클래스보다 한 급 작은 정통 세단.<br>AVANTGARDE · AMG Line · AMG Line Special Edition 세 트림을 한눈에.",
     asof: "MY26 C-Class 제품정보 2026년 10월 · 카탈로그 2026년 2월",
-    source: "MY26 C-Class 제품정보(2026년 10월) · 오더 가이드라인(2025년 6월) · C-Class 카탈로그(2026년 2월, 26년식) · 공식 가격표(2026년 11월 16일)",
+    source: "MY26 C-Class 제품정보(2026년 10월) · 오더 가이드라인(2025년 6월) · C-Class 카탈로그(2026년 2월, 26년식) · 공식 가격표(2026년 12월 10일)",
     hero: [P + "hero-1.jpg", P + "hero-2.jpg", P + "hero-3.jpg", P + "hero-4.jpg"],
     bodies: { SEDAN: "세단" },
     lines: { "AVANTGARDE": P + "line-av.jpg", "AMG Line": P + "line-amg.jpg" },
