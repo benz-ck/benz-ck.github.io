@@ -38,6 +38,7 @@
       ["finance.html", "할부 계산기", "월 납입금 · 이자"]
     ]},
     { t:"홍창기 차장", items:[
+      ["profile.html", "홍창기 차장 소개 · 출고 사례"],
       ["index.html#reviews", "고객 후기 · 채널"],
       ["index.html#location", "인천전시장 오시는 길"]
     ]},
