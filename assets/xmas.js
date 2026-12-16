@@ -5,7 +5,7 @@
      12-16 사용자 「조명이 너무 올드해」 → 옛 꼬마전구(C9) 줄을 벤츠 실내 앰비언트 라이트 느낌으로 바꿈
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
    - 모든 페이지: 루돌프(빨간 코) 썰매를 탄 산타가 20~35초마다 화면을 가로질러 날아간다(금빛 반짝이 꼬리 · 방향 번갈아) — 12-16 사용자 「싼타나 루돌프가 돌아다니는 모습」
-     지나가면서 빨간 리본을 단 벤츠 차(images/xmas/*.webp — 공식 색상 사진을 macOS Vision 으로 배경만 지운 것)를 선물로 2~3대 떨어뜨린다 — 12-16 사용자 「벤츠 차량들이 선물로 떨어지는 걸로」
+     지나가면서 빨간 리본을 단 벤츠 차(images/xmas/*.webp — 공식 색상 사진을 macOS Vision 으로 배경만 지운 것)를 선물로 떨어뜨린다(한 번 날 때 컴퓨터 9대 · 휴대폰 6대) — 12-16 사용자 「벤츠 차량들이 선물로 떨어지는 걸로」「많이 · 더 크게」
    - 움직임 줄이기(prefers-reduced-motion) 켠 사람은 눈 · 깜빡임 없이 그림만 · 탭을 안 보고 있으면 눈을 멈춘다
    - 상단 바(z 60) · 메뉴(80) · 알림(90) 밑, 떠 있는 상담 카드(55) 위
    ───────────────────────────────────────────────────────── */
@@ -41,8 +41,8 @@
     "@keyframes xmGlow{0%,100%{transform:scale(1);opacity:var(--o)}50%{transform:scale(1.18);opacity:calc(var(--o) * .55)}}" +
     "@media(max-width:1039px){.xm-bokeh i:nth-child(n+6){display:none}}" +
     /* 산타 썰매 */
-    ".xm-sleigh{position:fixed;left:0;top:0;z-index:58;width:260px;display:none;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}" +
-    "@media(max-width:700px){.xm-sleigh{width:170px}}" +
+    ".xm-sleigh{position:fixed;left:0;top:0;z-index:58;width:320px;display:none;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}" +
+    "@media(max-width:700px){.xm-sleigh{width:210px}}" +
     ".xm-sleigh svg{display:block;width:100%;height:auto;overflow:visible}" +
     ".xm-sleigh.rev svg{transform:scaleX(-1)}" +
     ".xm-legf,.xm-legb{transform-box:fill-box;transform-origin:50% 0;animation:xmLegF .42s ease-in-out infinite alternate}" +
@@ -54,8 +54,8 @@
     ".xm-spark{position:fixed;left:0;top:0;z-index:58;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FFF1C2;box-shadow:0 0 10px 3px rgba(255,210,100,.9);pointer-events:none;animation:xmSpark 1.8s ease-out forwards}" +
     "@keyframes xmSpark{0%{opacity:1}60%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) translate(var(--dx),30px) scale(.25)}}" +
     /* 선물 벤츠 — 지붕에 큰 빨간 리본 */
-    ".xm-gift{position:fixed;left:0;top:0;z-index:58;width:124px;pointer-events:none;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}" +
-    "@media(max-width:700px){.xm-gift{width:86px}}" +
+    ".xm-gift{position:fixed;left:0;top:0;z-index:58;width:190px;pointer-events:none;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}" +
+    "@media(max-width:700px){.xm-gift{width:130px}}" +
     ".xm-gift img{display:block;width:100%;height:auto}" +
     ".xm-gift svg{position:absolute;left:52%;top:8%;width:44%;height:auto;transform:translate(-50%,-62%);overflow:visible}" +
     "@media(prefers-reduced-motion:reduce){.xm-amb,.xm-amb::after,.xm-amb i,.xm-bokeh i{animation:none}.xm-amb i{opacity:.8}}";
@@ -163,7 +163,7 @@
   var flying = false, passes = 0;
 
   /* 선물 벤츠 — 썰매 자루 쪽에서 떨어지며 커지고(가까이 오는 느낌) 좌우로 흔들리다 사라진다 */
-  var CARS = ["g-class", "s-class", "e-class", "gle", "amg-gt", "sl"].map(function(n){ return "images/xmas/" + n + ".webp?v=261216a"; });
+  var CARS = ["g-class", "s-class", "e-class", "gle", "amg-gt", "sl"].map(function(n){ return "images/xmas/" + n + ".webp?v=261216b"; });
   var BOW = '<svg viewBox="0 0 100 70" aria-hidden="true">' +
     '<path d="M46 40 L33 68 L41 63 L45 70 L50 42 Z M54 40 L67 68 L59 63 L55 70 L50 42 Z" fill="#B3122E"/>' +
     '<path d="M50 38 C30 8 2 12 9 34 C13 47 34 45 50 38 Z M50 38 C70 8 98 12 91 34 C87 47 66 45 50 38 Z" fill="#D7263D"/>' +
@@ -178,7 +178,7 @@
     g.className = "xm-gift";
     g.innerHTML = '<img src="' + CARS[carAt++ % CARS.length] + '" alt="" decoding="async">' + BOW;
     document.body.appendChild(g);
-    var W = window.innerWidth, H = window.innerHeight, gw = W <= 700 ? 86 : 124;
+    var W = window.innerWidth, H = window.innerHeight, gw = W <= 700 ? 130 : 190, big = 0.85 + Math.random() * 0.25;
     var T = W <= 700 ? 2600 : 3000, fall = H * (0.42 + Math.random() * 0.12), t0 = 0;
     var spin = (Math.random() < .5 ? -1 : 1) * (7 + Math.random() * 5), ph = Math.random() * 6.28;
     function step(t){
@@ -187,7 +187,7 @@
       if (q >= 1) { g.remove(); return; }
       var x = x0 + vx * T * (q - q * q / 2) - gw / 2;              /* 썰매 쪽으로 밀리다 점점 느려짐 */
       var y = y0 + fall * q * q;                                  /* 점점 빨리 떨어짐 */
-      var sc = 0.4 + 0.6 * Math.min(1, q / 0.45);
+      var sc = (0.4 + 0.6 * Math.min(1, q / 0.45)) * big;
       var op = q < 0.08 ? q / 0.08 : q > 0.72 ? (1 - q) / 0.28 : 1;
       g.style.opacity = op.toFixed(3);
       g.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + (Math.sin(q * 7 + ph) * spin).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
@@ -207,14 +207,15 @@
   function fly(){
     if (document.hidden || flying) { later(); return; }
     flying = true; passes++;
-    var W = window.innerWidth, H = window.innerHeight, sw = W <= 700 ? 170 : 260, sh = sw * 110 / 300;
+    var W = window.innerWidth, H = window.innerHeight, sw = W <= 700 ? 210 : 320, sh = sw * 110 / 300;
     var rev = passes % 2 === 0;                     /* 한 번은 왼쪽 → 오른쪽, 다음엔 오른쪽 → 왼쪽 */
     sl.classList.toggle("rev", rev);
     /* 상단 바 바로 밑 띠로만 난다 — 첫 화면 큰 할인 금액을 가리지 않게 */
     var top = navBottom() + 30, room = Math.min(90, H * 0.12);
     var y0 = top + Math.random() * room, D = W <= 700 ? 8500 : 13000, t0 = 0, lastSp = 0;
-    /* 이번 비행에 선물을 떨어뜨릴 때(진행률) — 컴퓨터 3대 · 휴대폰 2대, 화면 안쪽에서만 */
-    var drops = (W <= 700 ? [.3, .62] : [.24, .47, .7]).map(function(v){ return v + (Math.random() - .5) * .08; }), di = 0;
+    /* 이번 비행에 선물을 떨어뜨릴 때(진행률) — 12-16 사용자 「많이」: 컴퓨터 9대 · 휴대폰 6대를 비행 내내 고르게(조금씩 들쭉날쭉) */
+    var nDrop = W <= 700 ? 6 : 9, drops = [], di = 0;
+    for (var k = 0; k < nDrop; k++) drops.push(.14 + (k + .5) / nDrop * .74 + (Math.random() - .5) * .05);
     preload();
     sl.style.display = "block";
     function step(t){
