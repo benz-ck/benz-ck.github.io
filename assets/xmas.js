@@ -6,6 +6,7 @@
      = 산타 모자 쓴 루돌프가 벤츠(images/xmas/mini-*.webp) 지붕 위로 고개를 내밀고 빨간 코를 밝힌다
      12-16 사용자 「코 불이 서로 다르게 반짝이게 · Merry Christmas 글자를 중간중간 넣어 조합」
      → 코마다 반짝이는 방식(천천히 · 두 번 깜빡 · 깜빡깜빡 흔들림 · 빠르게)과 빠르기 · 밝기를 제각각, 차 3대마다(휴대폰은 1대마다) 「Merry Christmas」 글자(글자마다 따로 반짝)
+     12-16 사용자 「코를 빨간색으로 하지 말고 서로 다른 색상으로」 → 줄 루돌프 코 = 빨강 없는 9색(NOSE)을 섞어 옆끼리 안 겹치게(썰매 끄는 루돌프는 빨간 코 그대로)
      페이지 맨 위에 띠로 붙어 있다가 스크롤하면 같이 올라간다 — 첫 칸(main 의 첫 요소)의 위 여백을 띠 높이만큼 늘려 아무것도 가리지 않는다
      (빈 칸을 끼우면 상단 바와 첫 칸 배경 사이에 줄이 생겨서 첫 칸 여백으로 늘린다)
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
@@ -130,6 +131,8 @@
     var key = seq.join("");
     if (band.getAttribute("data-seq") === key) return;
     band.setAttribute("data-seq", key);
+    var NOSE = ["#FFC83D", "#3BE07A", "#36D6FF", "#4D8DFF", "#B45CFF", "#FF5CC8", "#FF8A2B", "#FFFFFF", "#B8FF3B"]
+      .sort(function(){ return Math.random() - .5; });                       /* 코 색 — 빨강 없음 · 순서만 섞고 차례로 돌려 옆끼리 다르게 */
     var LAMPS = [["xmLampA", 2.2, 3.4], ["xmLampB", 1.6, 2.6], ["xmLampC", 2.8, 4.2], ["xmLampD", .7, 1.2]];
     function rnd(a, b){ return a + Math.random() * (b - a); }
     function word(w, cls){
@@ -144,7 +147,7 @@
       h += '<div class="xm-r" style="animation-delay:-' + rnd(0, 2.2).toFixed(2) + 's">' +
            '<img src="images/xmas/mini-' + r[0] + '.webp?v=261216a" alt="" decoding="async">' +
            '<div style="position:absolute;left:' + r[1] + '%;top:' + r[2] + '%;--an:' + L[0] + ';--du:' + rnd(L[1], L[2]).toFixed(2) + 's;--d:-' + rnd(0, 4).toFixed(2) + 's">' +
-           RUD.replace(/xmLampG/g, "xmLampG" + c) + '</div></div>';
+           RUD.replace(/xmLampG/g, "xmLampG" + c).replace(/#FF3B3B|#FF2E2E/g, NOSE[c % NOSE.length]) + '</div></div>';
       c++;
     });
     band.innerHTML = h;
