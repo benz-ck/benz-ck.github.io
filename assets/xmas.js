@@ -3,6 +3,7 @@
    - FROM ~ UNTIL(이 날 포함) 동안만 켠다. 지나면 아무것도 안 그린다 → 1월에 이 파일과 <script> 줄만 지우면 끝
    - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 꼬마전구 줄
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
+   - 모든 페이지: 루돌프(빨간 코) 썰매를 탄 산타가 20~35초마다 화면을 가로질러 날아간다(금빛 반짝이 꼬리 · 방향 번갈아) — 12-16 사용자 「싼타나 루돌프가 돌아다니는 모습」
    - 움직임 줄이기(prefers-reduced-motion) 켠 사람은 눈 · 깜빡임 없이 그림만 · 탭을 안 보고 있으면 눈을 멈춘다
    - 상단 바(z 60) · 메뉴(80) · 알림(90) 밑, 떠 있는 상담 카드(55) 위
    ───────────────────────────────────────────────────────── */
@@ -38,6 +39,19 @@
     ".xm-bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,rgba(0,0,0,0) 68%);opacity:var(--o);animation:xmGlow 7s ease-in-out infinite}" +
     "@keyframes xmGlow{0%,100%{transform:scale(1);opacity:var(--o)}50%{transform:scale(1.18);opacity:calc(var(--o) * .55)}}" +
     "@media(max-width:1039px){.xm-bokeh i:nth-child(n+6){display:none}}" +
+    /* 산타 썰매 */
+    ".xm-sleigh{position:fixed;left:0;top:0;z-index:58;width:260px;display:none;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}" +
+    "@media(max-width:700px){.xm-sleigh{width:170px}}" +
+    ".xm-sleigh svg{display:block;width:100%;height:auto;overflow:visible}" +
+    ".xm-sleigh.rev svg{transform:scaleX(-1)}" +
+    ".xm-legf,.xm-legb{transform-box:fill-box;transform-origin:50% 0;animation:xmLegF .42s ease-in-out infinite alternate}" +
+    ".xm-legb{animation-name:xmLegB}" +
+    "@keyframes xmLegF{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}" +
+    "@keyframes xmLegB{from{transform:rotate(14deg)}to{transform:rotate(-16deg)}}" +
+    ".xm-nose{animation:xmNose 1.1s ease-in-out infinite}" +
+    "@keyframes xmNose{0%,100%{opacity:1}50%{opacity:.35}}" +
+    ".xm-spark{position:fixed;left:0;top:0;z-index:58;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FFF1C2;box-shadow:0 0 10px 3px rgba(255,210,100,.9);pointer-events:none;animation:xmSpark 1.8s ease-out forwards}" +
+    "@keyframes xmSpark{0%{opacity:1}60%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) translate(var(--dx),30px) scale(.25)}}" +
     "@media(prefers-reduced-motion:reduce){.xm-lights i,.xm-bokeh i{animation:none}}";
   var st = document.createElement("style");
   st.textContent = css;
@@ -89,6 +103,93 @@
 
   /* ── 눈 ──────────────────────────────────────── */
   if (reduce) return;
+
+  /* ── 산타 썰매 ─────────────────────────────────
+     그림 = 직접 그린 SVG(viewBox 300×110) · 왼쪽 = 썰매(산타 · 선물 자루) · 오른쪽 = 순록 둘(맨 앞이 빨간 코 루돌프) */
+  function deer(tx, ty, rud){
+    var leg = 'stroke="#5E3B1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+    return '<g transform="translate(' + tx + ' ' + ty + ')">' +
+      '<g class="xm-legb"><path d="M-14 4 L-24 10 L-29 8 M-11 5 L-18 14 L-22 15" ' + leg + '/></g>' +
+      '<path d="M-21 -4 Q-28 -9 -27 -2 Z" fill="#EAD8B8"/>' +
+      '<ellipse cx="0" cy="0" rx="22" ry="9" fill="#9A6234"/>' +
+      '<ellipse cx="1" cy="4.5" rx="13" ry="3.6" fill="#D9AE7E"/>' +
+      '<g class="xm-legf"><path d="M13 3 L23 9 L28 7 M15 5 L22 14 L26 15" ' + leg + '/></g>' +
+      '<path d="M12 -5 Q18 -14 24 -19 L31 -14 Q24 -8 20 2 Z" fill="#9A6234"/>' +
+      '<ellipse cx="31" cy="-18" rx="8.5" ry="5.2" fill="#9A6234" transform="rotate(12 31 -18)"/>' +
+      '<ellipse cx="38" cy="-15.5" rx="3.6" ry="3" fill="#B27646"/>' +
+      '<path d="M25 -21 L18 -24 L23 -18 Z" fill="#7A4A25"/>' +
+      '<path d="M27 -22 Q25 -30 20 -34 M24 -29 L19 -29 M30 -22 Q31 -30 35 -35 M32 -29 L37 -30" stroke="#EAD8B8" stroke-width="1.7" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="31" cy="-20" r="1.1" fill="#1B1B1B"/>' +
+      '<path d="M14 -6 Q18 -1 21 1" stroke="#C8102E" stroke-width="3" fill="none"/><circle cx="19" cy="1.5" r="1.8" fill="#F6C453"/>' +
+      '<path d="M-3 -9 L1 9" stroke="#F6C453" stroke-width="2.2"/>' +
+      (rud ? '<circle class="xm-nose" cx="41" cy="-15.5" r="7" fill="url(#xmNoseG)"/><circle cx="41" cy="-15.5" r="2.8" fill="#FF2E2E"/>'
+           : '<circle cx="41" cy="-15.5" r="1.8" fill="#3A2416"/>') +
+      '</g>';
+  }
+  var SLEIGH =
+    '<svg viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<defs><radialGradient id="xmNoseG"><stop offset="0" stop-color="#FF4040" stop-opacity=".95"/><stop offset="1" stop-color="#FF4040" stop-opacity="0"/></radialGradient></defs>' +
+    '<path d="M85 59 Q120 67 159 61 M179 62 Q208 60 237 50" stroke="#F6C453" stroke-width="1.2" fill="none" opacity=".9"/>' +
+    '<g transform="translate(4 38)">' +
+      '<rect x="16" y="-2" width="11" height="9" rx="1.5" fill="#2E8B57"/><rect x="20.6" y="-2" width="1.8" height="9" fill="#F6C453"/>' +
+      '<rect x="33" y="-4" width="9" height="8" rx="1.5" fill="#3B82F6"/><rect x="36.6" y="-4" width="1.8" height="8" fill="#fff"/>' +
+      '<ellipse cx="30" cy="16" rx="15" ry="14" fill="#8A5A34"/><path d="M24 3 Q30 -1 36 3" stroke="#5E3B20" stroke-width="2" fill="none"/>' +
+      '<ellipse cx="58" cy="20" rx="14" ry="13" fill="#D7263D"/>' +
+      '<rect x="45" y="22" width="26" height="3.5" fill="#222"/><rect x="56" y="21.5" width="5" height="4.5" fill="none" stroke="#F6C453" stroke-width="1.2"/>' +
+      '<circle cx="63" cy="4" r="6.5" fill="#F7CDAE"/>' +
+      '<path d="M56.5 5 Q57 16 63.5 16.5 Q70 16 70 5 Q66 9 63.5 8 Q60 9 56.5 5Z" fill="#fff"/>' +
+      '<path d="M56.5 1.5 L70 1.5 Q68 -9 60 -9 Q53 -9 49 -3 Z" fill="#D7263D"/><circle cx="49" cy="-3" r="2.6" fill="#fff"/>' +
+      '<rect x="55.5" y="-0.5" width="15.5" height="3.6" rx="1.8" fill="#fff"/>' +
+      '<circle cx="66" cy="3" r=".9" fill="#333"/><circle cx="69" cy="5" r="1.4" fill="#F2A285"/>' +
+      '<path d="M62 17 Q72 22 80 21" stroke="#D7263D" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="81" cy="21" r="3" fill="#1F7A4D"/>' +
+      '<path d="M6 22 Q2 22 3 28 Q6 44 18 46 L86 46 Q98 46 99 34 L99 28 Q92 30 88 26 L18 26 Q10 26 6 22Z" fill="#B3122E"/>' +
+      '<path d="M14 42 L88 42" stroke="#F6C453" stroke-width="1.6"/><path d="M6 22 Q1 16 6 13" stroke="#F6C453" stroke-width="2" fill="none"/>' +
+      '<path d="M26 46 V56 M72 46 V56" stroke="#F6C453" stroke-width="2.4"/>' +
+      '<path d="M8 56 L92 56 Q106 56 106 44 Q106 37 99 38" stroke="#F6C453" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '</g>' +
+    deer(160, 62, false) + deer(238, 50, true) +
+    '</svg>';
+  var sl = document.createElement("div");
+  sl.className = "xm-sleigh";
+  sl.innerHTML = SLEIGH;
+  document.body.appendChild(sl);
+  var flying = false, passes = 0;
+  function navBottom(){ var n = document.getElementById("nav"); return n ? Math.max(0, n.getBoundingClientRect().bottom) : 0; }
+  function spark(x, y){
+    var s = document.createElement("i");
+    s.className = "xm-spark";
+    s.style.cssText = "--x:" + x + "px;--y:" + y + "px;--dx:" + ((Math.random() - .5) * 30).toFixed(1) + "px;transform:translate(" + x + "px," + y + "px)";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 1850);
+  }
+  function later(){ setTimeout(fly, passes ? 20000 + Math.random() * 15000 : 2500); }
+  function fly(){
+    if (document.hidden || flying) { later(); return; }
+    flying = true; passes++;
+    var W = window.innerWidth, H = window.innerHeight, sw = W <= 700 ? 170 : 260, sh = sw * 110 / 300;
+    var rev = passes % 2 === 0;                     /* 한 번은 왼쪽 → 오른쪽, 다음엔 오른쪽 → 왼쪽 */
+    sl.classList.toggle("rev", rev);
+    /* 상단 바 바로 밑 띠로만 난다 — 첫 화면 큰 할인 금액을 가리지 않게 */
+    var top = navBottom() + 30, room = Math.min(90, H * 0.12);
+    var y0 = top + Math.random() * room, D = W <= 700 ? 8500 : 13000, t0 = 0, lastSp = 0;
+    sl.style.display = "block";
+    function step(t){
+      if (!t0) t0 = t;
+      var p = (t - t0) / D;
+      if (p >= 1) { sl.style.display = "none"; flying = false; later(); return; }
+      var x = rev ? W - p * (W + sw) : -sw + p * (W + sw);
+      var y = y0 + Math.sin(p * Math.PI * 4) * 14 - p * 36;
+      var rot = Math.cos(p * Math.PI * 4) * 4 * (rev ? -1 : 1);   /* 내려갈 때 머리가 아래로 */
+      sl.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(2) + "deg)";
+      if (t - lastSp > 70) {
+        lastSp = t;
+        spark(rev ? x + sw - sw * 0.02 : x + sw * 0.02, y + sh * 0.8);
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  later();
   var cv = document.createElement("canvas");
   cv.className = "xm-snow";
   cv.setAttribute("aria-hidden", "true");
