@@ -1,8 +1,11 @@
 /* ─────────────────────────────────────────────────────────
    12-16 사용자 지시 「12월 31일까지 홈페이지에 크리스마스 분위기」
    - FROM ~ UNTIL(이 날 포함) 동안만 켠다. 지나면 아무것도 안 그린다 → 1월에 이 파일과 <script> 줄만 지우면 끝
-   - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 앰비언트 라이트 줄(흐르는 빛 + 반짝이는 작은 LED)
-     12-16 사용자 「조명이 너무 올드해」 → 옛 꼬마전구(C9) 줄을 벤츠 실내 앰비언트 라이트 느낌으로 바꿈
+   - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 「루돌프 전등 줄」
+     12-16 사용자 「엠비언트 라이트 대신 산타 모자 쓴 루돌프가 벤츠를 각자 타고 불을 밝히는 전등처럼」(그 전엔 꼬마전구 → 앰비언트 라이트)
+     = 산타 모자 쓴 루돌프가 벤츠(images/xmas/mini-*.webp) 지붕 위로 고개를 내밀고, 빨간 코가 차례로 켜졌다 꺼진다(전등 줄처럼)
+     페이지 맨 위에 띠로 붙어 있다가 스크롤하면 같이 올라간다 — 첫 칸(main 의 첫 요소)의 위 여백을 띠 높이만큼 늘려 아무것도 가리지 않는다
+     (빈 칸을 끼우면 상단 바와 첫 칸 배경 사이에 줄이 생겨서 첫 칸 여백으로 늘린다)
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
    - 모든 페이지: 루돌프(빨간 코) 썰매를 탄 산타가 20~35초마다 화면을 가로질러 날아간다(금빛 반짝이 꼬리 · 방향 번갈아) — 12-16 사용자 「싼타나 루돌프가 돌아다니는 모습」
      썰매 = 빨간 벤츠 SL 로드스터(산타가 운전석) — 12-16 사용자 「싼타 썰매를 벤츠 차량으로」
@@ -20,13 +23,16 @@
   var home = document.body.getAttribute("data-page") === "home";
 
   var css =
-    /* 앰비언트 라이트 줄 — 상단 바 밑줄을 따라 샴페인 골드 · 흰빛 · 아이스 블루 · 라벤더가 천천히 흐르고, 작은 LED 가 군데군데 반짝인다 */
-    ".xm-amb{position:fixed;left:0;right:0;top:calc(var(--navh) - 1px);z-index:59;height:2px;pointer-events:none;" +
-      "background:linear-gradient(90deg,#E9C877,#FFF4D6,#9ED6FF,#C2B3FF,#E9C877,#FFF4D6,#9ED6FF,#C2B3FF,#E9C877);background-size:200% 100%;animation:xmFlow 12s linear infinite}" +
-    ".xm-amb::after{content:\"\";position:absolute;left:0;right:0;top:-6px;height:14px;background:inherit;background-size:inherit;animation:inherit;filter:blur(8px);opacity:.7}" +
-    "@keyframes xmFlow{to{background-position:100% 0}}" +
-    ".xm-amb i{position:absolute;top:1px;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#FFF9EA;box-shadow:0 0 6px 2px rgba(255,240,200,.9),0 0 14px 4px rgba(200,220,255,.35);opacity:.15;animation:xmLed 3.4s ease-in-out infinite}" +
-    "@keyframes xmLed{0%,100%{opacity:.15;transform:scale(.8)}45%{opacity:1;transform:scale(1.35)}}" +
+    /* 루돌프 전등 줄 */
+    ".xm-rud{position:absolute;left:0;right:0;z-index:59;height:var(--rh);pointer-events:none;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px 4px}" +
+    ".xm-r{position:relative;width:var(--cw);flex:0 0 auto;animation:xmBob 2.2s ease-in-out infinite}" +
+    ".xm-r img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}" +
+    ".xm-r svg{position:absolute;width:calc(var(--cw) * .44);height:auto;overflow:visible;transform:translate(-50%,-100%)}" +
+    ".xm-r .nz{animation:xmLamp 2.4s ease-in-out infinite;animation-delay:var(--d)}" +
+    ".cx-crumb{top:calc(var(--navh) + 18px + var(--rh,0px))}" +   /* 차종 페이지: 위치 표시줄은 첫 칸 안에 떠 있어서 따로 내리고, */
+    ".cx-hero{min-height:calc(clamp(520px,80vh,860px) + var(--rh,0px))}" +   /* 첫 칸은 아래 정렬이라 높이도 띠만큼 늘린다 */
+    "@keyframes xmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}" +
+    "@keyframes xmLamp{0%,100%{opacity:.25}40%,60%{opacity:1}}" +
     /* 눈 */
     ".xm-snow{position:fixed;inset:0;z-index:58;width:100%;height:100%;pointer-events:none}" +
     /* 첫 화면 인사 */
@@ -59,26 +65,59 @@
     "@media(max-width:700px){.xm-gift{width:130px}}" +
     ".xm-gift img{display:block;width:100%;height:auto}" +
     ".xm-gift svg{position:absolute;left:52%;top:8%;width:44%;height:auto;transform:translate(-50%,-62%);overflow:visible}" +
-    "@media(prefers-reduced-motion:reduce){.xm-amb,.xm-amb::after,.xm-amb i,.xm-bokeh i{animation:none}.xm-amb i{opacity:.8}}";
+    "@media(prefers-reduced-motion:reduce){.xm-r,.xm-r .nz,.xm-bokeh i{animation:none}.xm-r .nz{opacity:1}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
 
-  /* ── 앰비언트 라이트 줄 ──────────────────────── */
-  var lights = document.createElement("div");
-  lights.className = "xm-amb";
-  lights.setAttribute("aria-hidden", "true");
+  /* ── 루돌프 전등 줄 ─────────────────────────────
+     차 사진(앞이 왼쪽)마다 지붕 가운데 = [가로 %, 세로 %] — mini-*.webp 의 불투명 맨 윗부분을 재서 잡았다(SL 은 지붕이 없어 운전석 쪽으로 조금 낮게) */
+  var RIDES = [["g-class", 64, 3], ["s-class", 62, 4], ["gle", 63, 3], ["e-class", 61, 4], ["amg-gt", 64, 6], ["sl", 63, 18]];
+  var RUD = '<svg viewBox="0 0 40 54" aria-hidden="true">' +
+    '<defs><radialGradient id="xmLampG"><stop offset="0" stop-color="#FF3B3B" stop-opacity=".95"/><stop offset=".45" stop-color="#FF3B3B" stop-opacity=".35"/><stop offset="1" stop-color="#FF3B3B" stop-opacity="0"/></radialGradient></defs>' +
+    '<path d="M15 42 L25 42 L26 54 L14 54 Z" fill="#8B5A2B"/>' +
+    '<path d="M11 22 Q6 16 3 9 M6 15 L1 14 M29 22 Q34 16 37 9 M34 15 L39 14" stroke="#E7D3B0" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="7" cy="26" rx="5.5" ry="2.8" transform="rotate(-25 7 26)" fill="#8B5A2B"/><ellipse cx="33" cy="26" rx="5.5" ry="2.8" transform="rotate(25 33 26)" fill="#8B5A2B"/>' +
+    '<ellipse cx="20" cy="31" rx="11" ry="13" fill="#9A6234"/>' +
+    '<ellipse cx="20" cy="38" rx="7.5" ry="6" fill="#C8925A"/>' +
+    '<circle cx="15.5" cy="28" r="1.9" fill="#1B1B1B"/><circle cx="24.5" cy="28" r="1.9" fill="#1B1B1B"/><circle cx="16.1" cy="27.4" r=".6" fill="#fff"/><circle cx="25.1" cy="27.4" r=".6" fill="#fff"/>' +
+    '<circle class="nz" cx="20" cy="36.5" r="13" fill="url(#xmLampG)"/>' +
+    '<circle cx="20" cy="36.5" r="4.3" fill="#FF2E2E"/><circle cx="18.6" cy="35.2" r="1.2" fill="#fff" opacity=".7"/>' +
+    '<path d="M8 21 Q9 5 22 4 Q33 3 38 12 L35 14.5 Q31 10 28.5 12 L32 19 Z" fill="#D7263D"/>' +
+    '<rect x="6.5" y="17" width="27" height="6.5" rx="3.2" fill="#fff" transform="rotate(-4 20 20)"/><circle cx="37.5" cy="13" r="3.4" fill="#fff"/>' +
+    '</svg>';
+  var band = document.createElement("div"), mainEl = document.querySelector("main"), padded = null;
+  band.className = "xm-rud";
+  band.setAttribute("aria-hidden", "true");
+  function pad(rh){
+    if (!mainEl) return;
+    var el = mainEl.firstElementChild, cs = el && getComputedStyle(el);
+    if (!el || /^inline/.test(cs.display) || /absolute|fixed/.test(cs.position)) el = mainEl;   /* 첫 칸이 글자 줄(소개 페이지 「← 홈」)이면 main 자체 */
+    if (padded && padded !== el) padded.style.paddingTop = "";
+    el.style.paddingTop = "";
+    el.style.paddingTop = ((parseFloat(getComputedStyle(el).paddingTop) || 0) + rh) + "px";
+    padded = el;
+  }
   function hang(){
-    var nav = document.getElementById("nav"), nb = nav ? nav.getBoundingClientRect().bottom : 0;
-    if (nb > 0) lights.style.top = (nb - 1) + "px";
-    var n = Math.max(6, Math.min(22, Math.round(window.innerWidth / 70)));
-    if (lights.children.length === n) return;
+    var nav = document.getElementById("nav"), W = window.innerWidth;
+    var cw = W <= 700 ? 52 : 62, rh = W <= 700 ? 64 : 76;                       /* 차 폭 · 띠 높이(px) */
+    document.documentElement.style.setProperty("--rh", rh + "px");
+    pad(rh);
+    band.style.setProperty("--cw", cw + "px");
+    band.style.top = (nav ? nav.offsetHeight : 0) + "px";
+    var n = Math.max(4, Math.min(14, Math.floor(W / (cw * 1.75))));
+    if (band.children.length === n) return;
     var h = "";
-    for (var k = 0; k < n; k++) h += '<i style="left:' + ((k + .2 + Math.random() * .6) / n * 100).toFixed(2) + '%;animation-delay:-' + (Math.random() * 3.4).toFixed(2) + 's"></i>';
-    lights.innerHTML = h;
+    for (var k = 0; k < n; k++) {
+      var r = RIDES[k % RIDES.length];
+      h += '<div class="xm-r" style="animation-delay:-' + (k * .37 % 2.2).toFixed(2) + 's">' +
+           '<img src="images/xmas/mini-' + r[0] + '.webp?v=261216a" alt="" decoding="async">' +
+           '<div style="position:absolute;left:' + r[1] + '%;top:' + r[2] + '%;--d:' + (k * .3).toFixed(2) + 's">' + RUD.replace(/xmLampG/g, "xmLampG" + k) + '</div></div>';
+    }
+    band.innerHTML = h;
   }
   hang();
-  document.body.appendChild(lights);
+  document.body.appendChild(band);
   window.addEventListener("resize", hang);
   window.addEventListener("load", hang);
 
@@ -219,7 +258,7 @@
     var rev = passes % 2 === 0;                     /* 한 번은 왼쪽 → 오른쪽, 다음엔 오른쪽 → 왼쪽 */
     sl.classList.toggle("rev", rev);
     /* 상단 바 바로 밑 띠로만 난다 — 첫 화면 큰 할인 금액을 가리지 않게 */
-    var top = navBottom() + 30, room = Math.min(90, H * 0.12);
+    var rb = band.getBoundingClientRect().bottom, top = Math.max(navBottom(), rb) + 24, room = Math.min(90, H * 0.12);
     var y0 = top + Math.random() * room, D = W <= 700 ? 8500 : 13000, t0 = 0, lastSp = 0;
     /* 이번 비행에 선물을 떨어뜨릴 때(진행률) — 12-16 사용자 「많이」: 컴퓨터 9대 · 휴대폰 6대를 비행 내내 고르게(조금씩 들쭉날쭉) */
     var nDrop = W <= 700 ? 6 : 9, drops = [], di = 0;
