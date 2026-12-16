@@ -129,20 +129,18 @@
             <p class="pcard__d">한성자동차 인천전시장 · 수입차 17년 · 900대+ 출고</p>
           </figcaption>
         </figure>
-        <!-- 12-08 사진 밑 「6개 그룹 계열사 +7%」 카드 — 「내 회사 확인하기」 = 계열사 검색 창(#grpDlg) · assets/home-grp.js
-             12월 31일이 지나면 저절로 숨는다 · 조건 문구는 group.html(12월임직원 대본)과 같게 -->
-        <section class="gpc" id="grpCard" aria-label="12월 6개 그룹 계열사 임직원 · CEO 특별 할인" hidden>
-          <p class="gpc__xmas"><span aria-hidden="true">🎄</span><b>Merry Christmas</b><span class="gpc__dd js-grp-dday"></span></p>
-          <span class="gpc__pill">12월 임직원 · CEO 특별 혜택</span>
+        <!-- 12-08 사진 밑 카드 — 12-16 사용자 지시로 「6개 그룹 계열사 +7%」 → 「MOU 임직원 2% 추가 할인」
+             「내 회사 확인하기」 = mou.html(MOU 제휴사 검색) · id="grpOpen" 을 빼서 계열사 검색 창(#grpDlg)은 안 열린다
+             기한 없는 혜택이라 D-day 를 뺐다 · 12월 31일이 지나면 저절로 숨는다(assets/home-grp.js UNTIL) · 조건 문구는 mou.html 적용 조건과 같게 -->
+        <section class="gpc" id="grpCard" aria-label="MOU 제휴사 임직원 2% 추가 할인" hidden>
+          <p class="gpc__xmas"><span aria-hidden="true">🎄</span><b>Merry Christmas</b></p>
+          <span class="gpc__pill">MOU 제휴사 임직원 혜택</span>
           <div class="gpc__row">
-            <h3 class="gpc__t">6개 그룹<br>계열사 혜택</h3>
-            <p class="gpc__big"><small>대상 차량 추가 할인</small><b>+7<i>%</i></b></p>
+            <h3 class="gpc__t">MOU 임직원<br>추가 할인</h3>
+            <p class="gpc__big"><small>이번 달 할인 위에</small><b>+2<i>%</i></b></p>
           </div>
-          <ul class="gpc__logos" aria-label="삼성 · LG · 롯데 · SK · KT · CJ 그룹">
-            <li class="gl--ss"><img src="assets/logo/samsung.svg?v=261209a" alt="삼성" width="196" height="30" decoding="async"></li><li class="gl--lg"><img src="assets/logo/lg.svg?v=261209a" alt="LG" width="131" height="60" decoding="async"></li><li class="gl--lt"><img src="assets/logo/lotte.svg?v=261209a" alt="롯데" width="160" height="50" decoding="async"></li><li class="gl--sk"><img src="assets/logo/sk.svg?v=261209a" alt="SK" width="77" height="60" decoding="async"></li><li class="gl--kt"><img src="assets/logo/kt.svg?v=261209a" alt="KT" width="74" height="60" decoding="async"></li><li class="gl--cj"><img src="assets/logo/cj.svg?v=261209a" alt="CJ" width="70" height="60" decoding="async"></li>
-          </ul>
-          <a class="gpc__btn" id="grpOpen" href="group.html">내 회사 확인하기 <span aria-hidden="true">→</span></a>
-          <p class="gpc__foot">임직원 · CEO · 12월 7일 ~ 31일 · 조기 종료 가능</p>
+          <a class="gpc__btn" href="mou.html">내 회사 확인하기 <span aria-hidden="true">→</span></a>
+          <p class="gpc__foot">가족 단독명의 가능 · G-Class 제외 · 재직 증빙 후 적용</p>
         </section>
         <!-- 11-29 「내 차량 만들기」 배너 — S-Class 색상 4가지가 3초마다 바뀜(벤츠코리아 공식 모델 페이지로) -->
         <a class="cfgban" href="https://www.mercedes-benz.co.kr/passengercars/models.html?filters=" target="_blank" rel="noopener" aria-label="내 차량 만들기 — 벤츠코리아 공식 페이지(새 탭)">
