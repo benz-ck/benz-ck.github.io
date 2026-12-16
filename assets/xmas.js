@@ -3,7 +3,9 @@
    - FROM ~ UNTIL(이 날 포함) 동안만 켠다. 지나면 아무것도 안 그린다 → 1월에 이 파일과 <script> 줄만 지우면 끝
    - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 「루돌프 전등 줄」
      12-16 사용자 「엠비언트 라이트 대신 산타 모자 쓴 루돌프가 벤츠를 각자 타고 불을 밝히는 전등처럼」(그 전엔 꼬마전구 → 앰비언트 라이트)
-     = 산타 모자 쓴 루돌프가 벤츠(images/xmas/mini-*.webp) 지붕 위로 고개를 내밀고, 빨간 코가 차례로 켜졌다 꺼진다(전등 줄처럼)
+     = 산타 모자 쓴 루돌프가 벤츠(images/xmas/mini-*.webp) 지붕 위로 고개를 내밀고 빨간 코를 밝힌다
+     12-16 사용자 「코 불이 서로 다르게 반짝이게 · Merry Christmas 글자를 중간중간 넣어 조합」
+     → 코마다 반짝이는 방식(천천히 · 두 번 깜빡 · 깜빡깜빡 흔들림 · 빠르게)과 빠르기 · 밝기를 제각각, 차 3대마다(휴대폰은 1대마다) 「Merry Christmas」 글자(글자마다 따로 반짝)
      페이지 맨 위에 띠로 붙어 있다가 스크롤하면 같이 올라간다 — 첫 칸(main 의 첫 요소)의 위 여백을 띠 높이만큼 늘려 아무것도 가리지 않는다
      (빈 칸을 끼우면 상단 바와 첫 칸 배경 사이에 줄이 생겨서 첫 칸 여백으로 늘린다)
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
@@ -28,11 +30,22 @@
     ".xm-r{position:relative;width:var(--cw);flex:0 0 auto;animation:xmBob 2.2s ease-in-out infinite}" +
     ".xm-r img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}" +
     ".xm-r svg{position:absolute;width:calc(var(--cw) * .44);height:auto;overflow:visible;transform:translate(-50%,-100%)}" +
-    ".xm-r .nz{animation:xmLamp 2.4s ease-in-out infinite;animation-delay:var(--d)}" +
+    ".xm-r .nz{transform-box:fill-box;transform-origin:center;animation:var(--an) var(--du) ease-in-out infinite;animation-delay:var(--d)}" +
+    /* 「Merry Christmas」 — Merry 는 금빛, Christmas 는 빨간빛, 글자마다 따로 반짝 */
+    ".xm-mc{flex:0 0 auto;align-self:center;margin-top:10px;font-family:Georgia,\"Times New Roman\",serif;font-style:italic;font-weight:700;font-size:23px;letter-spacing:.01em;white-space:nowrap;line-height:1}" +
+    "@media(max-width:700px){.xm-mc{font-size:17px;margin-top:8px}}" +
+    ".xm-mc span{display:inline-block;color:var(--c);text-shadow:0 0 6px var(--g);animation:xmGlint var(--du) ease-in-out infinite;animation-delay:var(--d)}" +
+    ".xm-mc .w1{--c:#F6D77A;--g:rgba(246,215,122,.45);--hi:#FFF3CC;--gh:rgba(255,226,140,.95)}" +
+    ".xm-mc .w2{--c:#FF7C83;--g:rgba(255,90,100,.45);--hi:#FFE1E3;--gh:rgba(255,80,95,.95)}" +
+    "@keyframes xmGlint{0%,100%{color:var(--c);text-shadow:0 0 6px var(--g)}50%{color:var(--hi);text-shadow:0 0 10px var(--gh),0 0 22px var(--gh)}}" +
     ".cx-crumb{top:calc(var(--navh) + 18px + var(--rh,0px))}" +   /* 차종 페이지: 위치 표시줄은 첫 칸 안에 떠 있어서 따로 내리고, */
     ".cx-hero{min-height:calc(clamp(520px,80vh,860px) + var(--rh,0px))}" +   /* 첫 칸은 아래 정렬이라 높이도 띠만큼 늘린다 */
     "@keyframes xmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}" +
-    "@keyframes xmLamp{0%,100%{opacity:.25}40%,60%{opacity:1}}" +
+    /* 코 불 반짝이는 방식 4가지 */
+    "@keyframes xmLampA{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}" +
+    "@keyframes xmLampB{0%,22%,100%{opacity:.15}5%,15%{opacity:1;transform:scale(1.15)}10%{opacity:.2}}" +
+    "@keyframes xmLampC{0%,100%{opacity:.9}28%{opacity:.35}31%{opacity:1}34%{opacity:.45}37%{opacity:.95}70%{opacity:.6}}" +
+    "@keyframes xmLampD{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}" +
     /* 눈 */
     ".xm-snow{position:fixed;inset:0;z-index:58;width:100%;height:100%;pointer-events:none}" +
     /* 첫 화면 인사 */
@@ -65,7 +78,7 @@
     "@media(max-width:700px){.xm-gift{width:130px}}" +
     ".xm-gift img{display:block;width:100%;height:auto}" +
     ".xm-gift svg{position:absolute;left:52%;top:8%;width:44%;height:auto;transform:translate(-50%,-62%);overflow:visible}" +
-    "@media(prefers-reduced-motion:reduce){.xm-r,.xm-r .nz,.xm-bokeh i{animation:none}.xm-r .nz{opacity:1}}";
+    "@media(prefers-reduced-motion:reduce){.xm-r,.xm-r .nz,.xm-mc span,.xm-bokeh i{animation:none}.xm-r .nz{opacity:1}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
@@ -105,15 +118,35 @@
     pad(rh);
     band.style.setProperty("--cw", cw + "px");
     band.style.top = (nav ? nav.offsetHeight : 0) + "px";
-    var n = Math.max(4, Math.min(14, Math.floor(W / (cw * 1.75))));
-    if (band.children.length === n) return;
-    var h = "";
-    for (var k = 0; k < n; k++) {
-      var r = RIDES[k % RIDES.length];
-      h += '<div class="xm-r" style="animation-delay:-' + (k * .37 % 2.2).toFixed(2) + 's">' +
-           '<img src="images/xmas/mini-' + r[0] + '.webp?v=261216a" alt="" decoding="async">' +
-           '<div style="position:absolute;left:' + r[1] + '%;top:' + r[2] + '%;--d:' + (k * .3).toFixed(2) + 's">' + RUD.replace(/xmLampG/g, "xmLampG" + k) + '</div></div>';
+    /* 차(C)와 글자(T)를 섞어 화면 폭만큼 — 컴퓨터는 차 3대마다, 휴대폰은 1대마다 글자, 끝은 항상 차 */
+    var phone = W <= 700, cSlot = cw * (phone ? 1.45 : 1.6), tSlot = phone ? 150 : 205, every = phone ? 1 : 3;
+    var seq = [], used = 0, run = 0;
+    while (true) {
+      var t = run >= every && seq.length > 0, need = t ? tSlot : cSlot;
+      if (used + need > W - 8) break;
+      seq.push(t ? "T" : "C"); used += need; run = t ? 0 : run + 1;
     }
+    while (seq.length && seq[seq.length - 1] === "T") seq.pop();
+    var key = seq.join("");
+    if (band.getAttribute("data-seq") === key) return;
+    band.setAttribute("data-seq", key);
+    var LAMPS = [["xmLampA", 2.2, 3.4], ["xmLampB", 1.6, 2.6], ["xmLampC", 2.8, 4.2], ["xmLampD", .7, 1.2]];
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+    function word(w, cls){
+      return '<b class="' + cls + '" style="font-weight:inherit">' + w.split("").map(function(ch){
+        return '<span style="--du:' + rnd(1.4, 3.2).toFixed(2) + 's;--d:-' + rnd(0, 3).toFixed(2) + 's">' + ch + '</span>';
+      }).join("") + '</b>';
+    }
+    var h = "", c = 0;
+    seq.forEach(function(it, k){
+      if (it === "T") { h += '<div class="xm-mc">' + word("Merry", "w1") + "&nbsp;" + word("Christmas", "w2") + '</div>'; return; }
+      var r = RIDES[c % RIDES.length], L = LAMPS[Math.floor(Math.random() * LAMPS.length)];
+      h += '<div class="xm-r" style="animation-delay:-' + rnd(0, 2.2).toFixed(2) + 's">' +
+           '<img src="images/xmas/mini-' + r[0] + '.webp?v=261216a" alt="" decoding="async">' +
+           '<div style="position:absolute;left:' + r[1] + '%;top:' + r[2] + '%;--an:' + L[0] + ';--du:' + rnd(L[1], L[2]).toFixed(2) + 's;--d:-' + rnd(0, 4).toFixed(2) + 's">' +
+           RUD.replace(/xmLampG/g, "xmLampG" + c) + '</div></div>';
+      c++;
+    });
     band.innerHTML = h;
   }
   hang();
