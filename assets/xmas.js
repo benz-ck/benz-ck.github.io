@@ -1,9 +1,11 @@
 /* ─────────────────────────────────────────────────────────
    12-16 사용자 지시 「12월 31일까지 홈페이지에 크리스마스 분위기」
    - FROM ~ UNTIL(이 날 포함) 동안만 켠다. 지나면 아무것도 안 그린다 → 1월에 이 파일과 <script> 줄만 지우면 끝
-   - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 꼬마전구 줄
+   - 모든 페이지: 눈 내림(화면 맨 앞 · 클릭 안 막음) + 상단 바 밑 앰비언트 라이트 줄(흐르는 빛 + 반짝이는 작은 LED)
+     12-16 사용자 「조명이 너무 올드해」 → 옛 꼬마전구(C9) 줄을 벤츠 실내 앰비언트 라이트 느낌으로 바꿈
    - 첫 화면(index.html): 맨 윗줄 위 「Merry Christmas & Happy New Year」 + 첫 화면 사진 위 따뜻한 불빛
    - 모든 페이지: 루돌프(빨간 코) 썰매를 탄 산타가 20~35초마다 화면을 가로질러 날아간다(금빛 반짝이 꼬리 · 방향 번갈아) — 12-16 사용자 「싼타나 루돌프가 돌아다니는 모습」
+     지나가면서 빨간 리본을 단 벤츠 차(images/xmas/*.webp — 공식 색상 사진을 macOS Vision 으로 배경만 지운 것)를 선물로 2~3대 떨어뜨린다 — 12-16 사용자 「벤츠 차량들이 선물로 떨어지는 걸로」
    - 움직임 줄이기(prefers-reduced-motion) 켠 사람은 눈 · 깜빡임 없이 그림만 · 탭을 안 보고 있으면 눈을 멈춘다
    - 상단 바(z 60) · 메뉴(80) · 알림(90) 밑, 떠 있는 상담 카드(55) 위
    ───────────────────────────────────────────────────────── */
@@ -17,14 +19,13 @@
   var home = document.body.getAttribute("data-page") === "home";
 
   var css =
-    /* 꼬마전구 줄 — 상단 바 밑줄을 전선 삼아 매달린다 */
-    ".xm-lights{position:fixed;left:0;right:0;top:calc(var(--navh) - 4px);z-index:59;height:22px;pointer-events:none;display:flex;justify-content:space-around;" +
-      "background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q50 15 100 3' fill='none' stroke='%238A93A8' stroke-opacity='.7' stroke-width='1.3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") 0 0/var(--xm-gap) 22px repeat-x}" +
-    ".xm-lights i{position:relative;top:9px;width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xmTw 2.6s ease-in-out infinite}" +
-    ".xm-lights i::before{content:\"\";position:absolute;top:-4px;left:1.5px;width:5px;height:5px;border-radius:2px;background:#3A4256}" +
-    ".xm-lights i:nth-child(5n+1){--c:#F6C453}.xm-lights i:nth-child(5n+2){--c:#3FD27A;animation-delay:.5s}.xm-lights i:nth-child(5n+3){--c:#FF5A6A;animation-delay:1s}" +
-    ".xm-lights i:nth-child(5n+4){--c:#7FC6FF;animation-delay:1.5s}.xm-lights i:nth-child(5n){--c:#FFFFFF;animation-delay:2s}" +
-    "@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.35;box-shadow:0 0 4px 0 var(--c)}}" +
+    /* 앰비언트 라이트 줄 — 상단 바 밑줄을 따라 샴페인 골드 · 흰빛 · 아이스 블루 · 라벤더가 천천히 흐르고, 작은 LED 가 군데군데 반짝인다 */
+    ".xm-amb{position:fixed;left:0;right:0;top:calc(var(--navh) - 1px);z-index:59;height:2px;pointer-events:none;" +
+      "background:linear-gradient(90deg,#E9C877,#FFF4D6,#9ED6FF,#C2B3FF,#E9C877,#FFF4D6,#9ED6FF,#C2B3FF,#E9C877);background-size:200% 100%;animation:xmFlow 12s linear infinite}" +
+    ".xm-amb::after{content:\"\";position:absolute;left:0;right:0;top:-6px;height:14px;background:inherit;background-size:inherit;animation:inherit;filter:blur(8px);opacity:.7}" +
+    "@keyframes xmFlow{to{background-position:100% 0}}" +
+    ".xm-amb i{position:absolute;top:1px;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#FFF9EA;box-shadow:0 0 6px 2px rgba(255,240,200,.9),0 0 14px 4px rgba(200,220,255,.35);opacity:.15;animation:xmLed 3.4s ease-in-out infinite}" +
+    "@keyframes xmLed{0%,100%{opacity:.15;transform:scale(.8)}45%{opacity:1;transform:scale(1.35)}}" +
     /* 눈 */
     ".xm-snow{position:fixed;inset:0;z-index:58;width:100%;height:100%;pointer-events:none}" +
     /* 첫 화면 인사 */
@@ -52,22 +53,28 @@
     "@keyframes xmNose{0%,100%{opacity:1}50%{opacity:.35}}" +
     ".xm-spark{position:fixed;left:0;top:0;z-index:58;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FFF1C2;box-shadow:0 0 10px 3px rgba(255,210,100,.9);pointer-events:none;animation:xmSpark 1.8s ease-out forwards}" +
     "@keyframes xmSpark{0%{opacity:1}60%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) translate(var(--dx),30px) scale(.25)}}" +
-    "@media(prefers-reduced-motion:reduce){.xm-lights i,.xm-bokeh i{animation:none}}";
+    /* 선물 벤츠 — 지붕에 큰 빨간 리본 */
+    ".xm-gift{position:fixed;left:0;top:0;z-index:58;width:124px;pointer-events:none;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}" +
+    "@media(max-width:700px){.xm-gift{width:86px}}" +
+    ".xm-gift img{display:block;width:100%;height:auto}" +
+    ".xm-gift svg{position:absolute;left:52%;top:8%;width:44%;height:auto;transform:translate(-50%,-62%);overflow:visible}" +
+    "@media(prefers-reduced-motion:reduce){.xm-amb,.xm-amb::after,.xm-amb i,.xm-bokeh i{animation:none}.xm-amb i{opacity:.8}}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
 
-  /* ── 꼬마전구 줄 ─────────────────────────────── */
+  /* ── 앰비언트 라이트 줄 ──────────────────────── */
   var lights = document.createElement("div");
-  lights.className = "xm-lights";
+  lights.className = "xm-amb";
   lights.setAttribute("aria-hidden", "true");
   function hang(){
     var nav = document.getElementById("nav"), nb = nav ? nav.getBoundingClientRect().bottom : 0;
-    if (nb > 0) lights.style.top = (nb - 4) + "px";
-    var w = window.innerWidth, n = Math.max(8, Math.min(28, Math.round(w / 64)));
+    if (nb > 0) lights.style.top = (nb - 1) + "px";
+    var n = Math.max(6, Math.min(22, Math.round(window.innerWidth / 70)));
     if (lights.children.length === n) return;
-    lights.innerHTML = new Array(n + 1).join("<i></i>");
-    lights.style.setProperty("--xm-gap", (w / n) + "px");
+    var h = "";
+    for (var k = 0; k < n; k++) h += '<i style="left:' + ((k + .2 + Math.random() * .6) / n * 100).toFixed(2) + '%;animation-delay:-' + (Math.random() * 3.4).toFixed(2) + 's"></i>';
+    lights.innerHTML = h;
   }
   hang();
   document.body.appendChild(lights);
@@ -89,8 +96,8 @@
       bk.className = "xm-bokeh";
       bk.setAttribute("aria-hidden", "true");
       /* [왼쪽 %, 위 %, 지름 px, 색, 진하기, 늦춤 s] — 글자가 많은 왼쪽 가운데는 비운다 */
-      [[4, 8, 220, "#F6C453", .22, 0], [88, 4, 260, "#FF5A6A", .16, 2], [62, 70, 300, "#F6C453", .14, 4], [94, 58, 200, "#3FD27A", .14, 1],
-       [30, 86, 240, "#FF5A6A", .12, 3], [46, 2, 160, "#7FC6FF", .14, 5], [74, 30, 140, "#FFFFFF", .10, 2.5], [12, 62, 180, "#3FD27A", .10, 6]]
+      [[4, 8, 220, "#E9C877", .22, 0], [88, 4, 260, "#9ED6FF", .16, 2], [62, 70, 300, "#E9C877", .14, 4], [94, 58, 200, "#C2B3FF", .16, 1],
+       [30, 86, 240, "#9ED6FF", .12, 3], [46, 2, 160, "#FFF4D6", .14, 5], [74, 30, 140, "#FFFFFF", .10, 2.5], [12, 62, 180, "#C2B3FF", .12, 6]]
         .forEach(function(b){
           var i = document.createElement("i");
           i.style.cssText = "left:" + b[0] + "%;top:" + b[1] + "%;width:" + b[2] + "px;height:" + b[2] + "px;margin:-" + (b[2] / 2) + "px 0 0 -" + (b[2] / 2) + "px;--c:" + b[3] + ";--o:" + b[4] + ";animation-delay:-" + b[5] + "s";
@@ -154,6 +161,40 @@
   sl.innerHTML = SLEIGH;
   document.body.appendChild(sl);
   var flying = false, passes = 0;
+
+  /* 선물 벤츠 — 썰매 자루 쪽에서 떨어지며 커지고(가까이 오는 느낌) 좌우로 흔들리다 사라진다 */
+  var CARS = ["g-class", "s-class", "e-class", "gle", "amg-gt", "sl"].map(function(n){ return "images/xmas/" + n + ".webp?v=261216a"; });
+  var BOW = '<svg viewBox="0 0 100 70" aria-hidden="true">' +
+    '<path d="M46 40 L33 68 L41 63 L45 70 L50 42 Z M54 40 L67 68 L59 63 L55 70 L50 42 Z" fill="#B3122E"/>' +
+    '<path d="M50 38 C30 8 2 12 9 34 C13 47 34 45 50 38 Z M50 38 C70 8 98 12 91 34 C87 47 66 45 50 38 Z" fill="#D7263D"/>' +
+    '<path d="M50 38 C35 22 18 21 19 31 C22 40 37 40 50 38 Z M50 38 C65 22 82 21 81 31 C78 40 63 40 50 38 Z" fill="#9E1027" opacity=".55"/>' +
+    '<path d="M16 22 C22 15 32 16 40 26 M84 22 C78 15 68 16 60 26" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="50" cy="38" rx="9.5" ry="8.5" fill="#E2334B"/><ellipse cx="47" cy="35" rx="3.2" ry="2.2" fill="#fff" opacity=".45"/></svg>';
+  var carAt = Math.floor(Math.random() * CARS.length), carsReady = false;
+  function preload(){ if (carsReady) return; carsReady = true; CARS.forEach(function(u){ var im = new Image(); im.src = u; }); }
+  window.addEventListener("load", preload);
+  function drop(x0, y0, vx){
+    var g = document.createElement("div");
+    g.className = "xm-gift";
+    g.innerHTML = '<img src="' + CARS[carAt++ % CARS.length] + '" alt="" decoding="async">' + BOW;
+    document.body.appendChild(g);
+    var W = window.innerWidth, H = window.innerHeight, gw = W <= 700 ? 86 : 124;
+    var T = W <= 700 ? 2600 : 3000, fall = H * (0.42 + Math.random() * 0.12), t0 = 0;
+    var spin = (Math.random() < .5 ? -1 : 1) * (7 + Math.random() * 5), ph = Math.random() * 6.28;
+    function step(t){
+      if (!t0) t0 = t;
+      var q = (t - t0) / T;
+      if (q >= 1) { g.remove(); return; }
+      var x = x0 + vx * T * (q - q * q / 2) - gw / 2;              /* 썰매 쪽으로 밀리다 점점 느려짐 */
+      var y = y0 + fall * q * q;                                  /* 점점 빨리 떨어짐 */
+      var sc = 0.4 + 0.6 * Math.min(1, q / 0.45);
+      var op = q < 0.08 ? q / 0.08 : q > 0.72 ? (1 - q) / 0.28 : 1;
+      g.style.opacity = op.toFixed(3);
+      g.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + (Math.sin(q * 7 + ph) * spin).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
   function navBottom(){ var n = document.getElementById("nav"); return n ? Math.max(0, n.getBoundingClientRect().bottom) : 0; }
   function spark(x, y){
     var s = document.createElement("i");
@@ -172,6 +213,9 @@
     /* 상단 바 바로 밑 띠로만 난다 — 첫 화면 큰 할인 금액을 가리지 않게 */
     var top = navBottom() + 30, room = Math.min(90, H * 0.12);
     var y0 = top + Math.random() * room, D = W <= 700 ? 8500 : 13000, t0 = 0, lastSp = 0;
+    /* 이번 비행에 선물을 떨어뜨릴 때(진행률) — 컴퓨터 3대 · 휴대폰 2대, 화면 안쪽에서만 */
+    var drops = (W <= 700 ? [.3, .62] : [.24, .47, .7]).map(function(v){ return v + (Math.random() - .5) * .08; }), di = 0;
+    preload();
     sl.style.display = "block";
     function step(t){
       if (!t0) t0 = t;
@@ -181,6 +225,10 @@
       var y = y0 + Math.sin(p * Math.PI * 4) * 14 - p * 36;
       var rot = Math.cos(p * Math.PI * 4) * 4 * (rev ? -1 : 1);   /* 내려갈 때 머리가 아래로 */
       sl.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(2) + "deg)";
+      if (di < drops.length && p >= drops[di]) {
+        di++;
+        drop(rev ? x + sw - sw * 0.13 : x + sw * 0.13, y + sh * 0.5, (rev ? -1 : 1) * (W + sw) / D * 0.45);
+      }
       if (t - lastSp > 70) {
         lastSp = t;
         spark(rev ? x + sw - sw * 0.02 : x + sw * 0.02, y + sh * 0.8);
