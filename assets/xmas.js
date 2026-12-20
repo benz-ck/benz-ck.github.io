@@ -27,7 +27,7 @@
 
   var css =
     /* 루돌프 전등 줄 */
-    ".xm-rud{position:absolute;left:0;right:0;z-index:59;height:var(--rh);pointer-events:none;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px 4px}" +
+    ".xm-rud{position:absolute;left:0;right:0;z-index:59;height:var(--rh);pointer-events:none;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px 4px;border-bottom:1px solid rgba(242,199,102,.18);background:linear-gradient(180deg,rgba(7,22,32,.42),rgba(7,22,32,0))}" +
     ".xm-r{position:relative;width:var(--cw);flex:0 0 auto;animation:xmBob 2.2s ease-in-out infinite}" +
     ".xm-r img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}" +
     ".xm-r svg{position:absolute;width:calc(var(--cw) * .44);height:auto;overflow:visible;transform:translate(-50%,-100%)}" +
@@ -114,7 +114,7 @@
   }
   function hang(){
     var nav = document.getElementById("nav"), W = window.innerWidth;
-    var cw = W <= 700 ? 52 : 62, rh = W <= 700 ? 64 : 76;                       /* 차 폭 · 띠 높이(px) */
+    var cw = W <= 700 ? 44 : 54, rh = W <= 700 ? 52 : 62;                       /* 차 폭 · 띠 높이(px) */
     document.documentElement.style.setProperty("--rh", rh + "px");
     pad(rh);
     band.style.setProperty("--cw", cw + "px");
@@ -156,6 +156,11 @@
   document.body.appendChild(band);
   window.addEventListener("resize", hang);
   window.addEventListener("load", hang);
+  var navObs = document.getElementById("nav");
+  if (navObs && window.ResizeObserver) {
+    new ResizeObserver(function(){ requestAnimationFrame(hang); }).observe(navObs);
+  }
+  setTimeout(hang, 150);
 
   /* ── 첫 화면: 인사 + 따뜻한 불빛 ─────────────── */
   if (home) {

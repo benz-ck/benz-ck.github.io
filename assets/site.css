@@ -44,7 +44,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
   margin:0;
   font-family:var(--f);
@@ -58,7 +58,7 @@ body{
     linear-gradient(180deg,var(--bg-deep) 0%,var(--bg) 30%,#0D2230 100%);
   -webkit-font-smoothing:antialiased;
   word-break:keep-all;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -157,7 +157,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
   .nav .btn--kakao{height:34px;padding:0 12px;font-size:13px;border-radius:999px}
   .burger{width:38px;height:38px}
 }
-@media(max-width:459px){
+@media(max-width:560px){
   .brand__mark{font-size:19px}
   .yt{width:34px;padding:0;justify-content:center}.yt__s{display:none}
   .nav .kk-l{display:none}.nav .kk-s{display:inline}
@@ -243,7 +243,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 /* 한 칸짜리 그리드도 minmax(0,1fr) — 안 그러면 줄바꿈 안 되는 글자가 휴대폰 폭을 밀어낸다 */
 .about__in,.check,.cond,.mou,.shots,.quotes,.channels,.models,.loc,.steps,.hero__side{grid-template-columns:minmax(0,1fr)}
 @media(min-width:1040px){.hero__grid{grid-template-columns:minmax(0,1fr) 360px}}
-.hero__eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+.hero__eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D8E2EA;padding-left:10px;border-left:2px solid var(--gold)}
 
 .deal{margin-top:22px}
 .deal__badge{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:15px;color:var(--ink-2);font-weight:600}
@@ -271,7 +271,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
   padding:9px 13px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(13,31,41,.6);
   cursor:pointer;color:var(--ink-soft);font-size:12.5px;line-height:1.3;overflow:hidden;transition:border-color .2s,background .2s,color .2s
 }
-.dealtab span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dealtab span{max-width:175px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dealtab b{font-size:16px;color:var(--ink);font-weight:800}
 .dealtab:hover{border-color:var(--line-strong)}
 .dealtab.on{border-color:var(--gold);color:var(--ink-2);background:rgba(242,199,102,.08)}
@@ -288,9 +288,11 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .deal__note i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(242,199,102,.2)}
 
 .hero__side{display:grid;gap:12px}
+.hero__links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1320px;margin-top:24px}
+@media(max-width:900px){.hero__links{grid-template-columns:minmax(0,1fr)}}
 .pcard{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.pcard img{width:100%;height:auto;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 18%}
-.pcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(180deg,rgba(7,22,32,0),rgba(7,22,32,.95) 62%)}
+.pcard img{width:100%;height:auto;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 10%}
+.pcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(180deg,rgba(7,22,32,0) 0%,rgba(7,22,32,.68) 46%,rgba(7,22,32,.97) 100%)}
 .pcard__k{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--sky)}
 .pcard__n{margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .pcard__n small{font-size:14px;font-weight:500;color:var(--ink-soft);margin-left:6px}
@@ -323,7 +325,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .gitem--silver{--c:#DCE3E8;--cb:rgba(220,227,232,.12)}
 .gitem--green{--c:var(--green);--cb:rgba(94,230,160,.14)}
 .gitem:hover{border-color:var(--c);transform:translateY(-2px)}
-.gitem__img{display:flex;align-items:center;justify-content:center;background:#fff}
+.gitem__img{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#F2F5F8 0%,#D9E1E8 100%);padding:8px}
 .gitem__img img{display:block;width:100%;height:auto;aspect-ratio:600/340;object-fit:contain}
 .gitem__txt{display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px 14px}
 .gitem__tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;line-height:1;padding:4px 7px;border-radius:5px;color:var(--c);background:var(--cb)}
@@ -343,7 +345,8 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .sp__eq b{color:var(--gold);font-weight:800;font-size:13px}
 .sp__eq s{text-decoration:none;color:var(--gold-soft);font-weight:800}
 .sp__s{margin-top:9px;font-size:11.5px;line-height:1.45;color:var(--ink-soft)}
-.sp__img{flex:0 0 34%;display:flex;align-items:center;background:#EEF0F1;overflow:hidden}
+.sp__img{position:relative;flex:0 0 34%;display:flex;align-items:center;background:radial-gradient(circle at 58% 50%,#EDF1F5 0%,#CBD5DF 100%);overflow:hidden}
+.sp__img::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,34,44,.42) 0%,rgba(16,34,44,0) 32%)}
 .sp__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:22% 58%}
 .gitem--sp:hover .sp__h{color:var(--gold)}
 /* 12-01 골든타임 사은품 — 한 줄 전체 · 왼쪽 글 · 오른쪽 상품 2묶음(택 1) */
@@ -358,7 +361,7 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
 .gw__row{display:flex;align-items:center;gap:6px}
 .gw__row s{text-decoration:none;flex:0 0 auto;font-size:11.5px;color:var(--ink-soft)}
 .gw__it{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
-.gw__it img{display:block;width:100%;height:auto;aspect-ratio:360/270;object-fit:contain;background:#fff;border-radius:8px}
+.gw__it img{display:block;width:100%;height:auto;aspect-ratio:360/270;object-fit:contain;background:radial-gradient(circle at 50% 40%,#F4F6F9 0%,#DCE3EA 100%);padding:6px;border:1px solid rgba(255,255,255,.15);box-shadow:0 6px 14px -6px rgba(0,0,0,.45);border-radius:8px}
 .gw__it span{font-size:12px;font-weight:600;color:var(--ink-2);text-align:center;line-height:1.3}
 .gitem--wide:hover .gw__h{color:var(--green)}
 @media(max-width:1199px){.sp__img{flex-basis:30%}.sp__big em{font-size:48px}.sp__h{font-size:19px}.gitem--sp .gitem__tag{font-size:12px}}
@@ -368,6 +371,9 @@ section[id],header[id]{scroll-margin-top:calc(var(--navh) + 12px)}
   .gitem__txt{padding:11px 12px 12px}
   .gitem--sp{display:flex;flex-direction:column-reverse;grid-column:auto}
   .gitem--wide{display:flex;grid-column:auto;padding:14px}
+  .gw__grps{flex:1 1 100%;width:100%}
+  .gw__grp{flex:1 1 100%}
+  .gw__row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
   .sp__img{flex:0 0 auto;height:150px}
   .sp__img img{object-position:50% 62%}
   .sp__txt{padding:12px 14px 14px}
