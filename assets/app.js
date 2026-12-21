@@ -27,7 +27,7 @@
     { t:"차종별 트림 · 사양 · 색상", grid:true, items:[
       ["A-Class", "A-Class"], ["CLA", "CLA"], ["C-Class", "C-Class"], ["E-Class", "E-Class"], ["S-Class", "S-Class"], ["CLE", "CLE"],
       ["GLA", "GLA"], ["GLB", "GLB"], ["GLC", "GLC"], ["GLE", "GLE"], ["GLS", "GLS"], ["G-Class", "G-Class"], ["V-Class", "V-Class"],
-      ["EQA", "EQA"], ["EQB", "EQB"], ["EQE", "EQE"], ["EQS", "EQS SUV"], ["GLC electric", "전기 GLC"], ["GLB electric", "전기 GLB"],
+      ["EQA", "EQA"], ["EQB", "EQB"], ["EQE", "EQE"], ["EQS", "EQS · EQS SUV"], ["GLC electric", "전기 GLC"], ["GLB electric", "전기 GLB"],
       ["AMG GT", "AMG GT"], ["SL", "SL"], ["S-Class&t=mb580", "Maybach S"], ["GLS&t=mb600", "Maybach GLS"], ["SL&t=mb680", "Maybach SL"], ["EQS&t=mb680", "Maybach EQS SUV"]
     ].map(function(x){ return ["model.html?m=" + x[0].replace(/ /g, "%20"), x[1]]; })},
     { t:"상담 · 계산기", items:[
@@ -914,7 +914,9 @@
       desc:"실내가 넉넉한 박스형 전기 SUV. EQB 300 4MATIC 프로그레시브 · AMG Line 입니다." },
     { key:"EQE · EQE SUV", after:"EQB", seg:"ev", label:"ELECTRIC BUSINESS", img:"eqe", match:/^EQE/, link:"fam=EQE", href:"model.html?m=EQE",
       desc:"E클래스급 전기차. 세단 EQE 350+ 와 SUV EQE 350+ · 500 4MATIC 입니다." },
-    { key:"EQS SUV", after:"EQE · EQE SUV", seg:"ev suv", label:"ELECTRIC FLAGSHIP SUV", img:"eqs-suv", match:/^EQS/, link:"fam=EQS", href:"model.html?m=EQS",
+    { key:"EQS", after:"EQE · EQE SUV", seg:"ev sedan", label:"ELECTRIC FLAGSHIP · NEW", img:"eqs-sedan", match:/^EQS 400/, link:"fam=EQS&q=EQS 400", href:"model.html?m=EQS&t=eqs400",
+      desc:"27년식 새 EQS 세단. EQS 400 한 가지 — 112kWh 배터리 · 국내 인증 복합 620km · MBUX 하이퍼스크린." },
+    { key:"EQS SUV", after:"EQS", seg:"ev suv", label:"ELECTRIC FLAGSHIP SUV", img:"eqs-suv", match:/^EQS .*SUV/, link:"fam=EQS&q=SUV", href:"model.html?m=EQS&t=eqs450",
       desc:"벤츠 전기 SUV 의 기함. EQS 450 · 580 4MATIC SUV 입니다." }
   ];
   function extraFacts(x){
@@ -1160,7 +1162,9 @@
 
       /* 공통 · 달라지는 점 */
       var pi = ti - 1;
-      if (car.diffByBody) while (pi >= 0 && T[pi].body !== t.body) pi--;
+      /* diffByBody: true = 같은 차체끼리 · {차체: 묶음} = 같은 묶음끼리(12-21 EQS 세단 · SUV+마이바흐) */
+      function dgrp(b){ return typeof car.diffByBody === "object" ? car.diffByBody[b] : b; }
+      if (car.diffByBody) while (pi >= 0 && dgrp(T[pi].body) !== dgrp(t.body)) pi--;
       var prev = pi >= 0 ? T[pi] : null, changes = [];
       diffRows.forEach(function(d){
         var v = d.vals[ti], pv = prev ? d.vals[pi] : null;
@@ -1245,6 +1249,11 @@
       var t = T[ti], mb = t.line === "Maybach";
       if (sel.ext !== null && !colorOk(car.colors[sel.ext])) sel.ext = null;
       var shown = car.colors.filter(colorOk);
+      if (!shown.length) {   /* 이 트림 색상 자료 없음(12-21 EQS 400) — car.extNone 안내 */
+        $("cxExtN").textContent = "문의";
+        $("cxExt").innerHTML = '<p class="sec__note" style="grid-column:1/-1;margin:0">' + esc(car.extNone || "외장 색상은 문의 주시면 고를 수 있는 색상과 재고를 안내해 드립니다.") + '</p>';
+        return;
+      }
       $("cxExtN").textContent = shown.length + '가지 · ' + (mb ? '마이바흐 카탈로그 기준 · 투톤 포함' : '카탈로그 기준');
       $("cxExt").innerHTML = car.colors.map(function(c, i){
         if (!colorOk(c)) return "";
