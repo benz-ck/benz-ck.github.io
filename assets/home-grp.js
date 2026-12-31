@@ -5,5 +5,5 @@
   if (!card) return;
   card.hidden = false;
   var hny = card.querySelector(".gpc__xmas");
-  if (hny && new Date() >= new Date(2027, 1, 1)) hny.hidden = true;   /* 새해 글자는 newyear.js 꾸밈과 같이 끝난다 */
+  if (hny && new Date() >= new Date(2027, 1, 8)) hny.hidden = true;   /* 새해 글자는 newyear.js 꾸밈과 같이 끝난다 */
 })();

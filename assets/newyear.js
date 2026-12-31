@@ -8,7 +8,7 @@
    - 상단 바(z 60) · 메뉴(80) · 알림(90) 밑
    ───────────────────────────────────────────────────────── */
 (function(){
-  var UNTIL = new Date(2027, 1, 1), NEWYEAR = new Date(2027, 0, 1);   /* 2027-01-31 밤까지 */
+  var UNTIL = new Date(2027, 1, 8), NEWYEAR = new Date(2027, 0, 1);   /* 설날 2027-02-07 밤까지 — 12-31 사용자 「설날까지 연장」 */
   if (new Date() >= UNTIL) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var home = document.body.getAttribute("data-page") === "home";
