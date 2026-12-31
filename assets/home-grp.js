@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────
    12-08 첫 화면 사진 밑 「6개 그룹 계열사 +7%」 카드(#grpCard) + 「내 회사 확인하기」 검색 창(#grpDlg)
-   - UNTIL(12월 31일)이 지나면 카드를 보여 주지 않는다(HTML 에 hidden 으로 들어 있다)
+   - 카드(지금은 「MOU 임직원 +2%」)는 기한 없이 보인다 — 12-31 사용자 「1번은 유지해」. UNTIL 은 6개 그룹 +7% 검색 창에만 쓴다
    - D-day = 오늘부터 12월 31일까지 남은 날(31일 당일 = D-DAY)
    - 계열사 명단 assets/group-data.js(39KB)는 창을 처음 열 때만 불러온다. 못 불러오면 group.html 로 간다
    - 검색 규칙은 group.js 와 같다(㈜ · 띄어쓰기 무시 · SK = 에스케이, LG = 엘지). 앞 SHOW 곳만 보여 주고 나머지는 group.html?q=
@@ -12,8 +12,10 @@
   if (!card) return;
   var now = new Date();
   var today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
-  if (today > UNTIL) return;
   card.hidden = false;
+  var hny = card.querySelector(".gpc__xmas");
+  if (hny && today > "2027-01-31") hny.hidden = true;   /* 새해 글자는 newyear.js 꾸밈과 같이 끝난다 */
+  if (today > UNTIL) return;
 
   var u = UNTIL.split("-"), end = new Date(+u[0], +u[1] - 1, +u[2]);
   var left = Math.round((end - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
