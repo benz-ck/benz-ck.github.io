@@ -570,7 +570,7 @@
         '<button class="pg__head" type="button" aria-expanded="' + open + '" data-g="' + esc(g) + '">' +
           '<span class="pg__name">' + esc(g) + '</span>' +
           '<span class="pg__years">' + years.map(function(y){ return '<span class="yb y' + y + '">' + y + '</span>'; }).join("") + '</span>' +
-          '<span class="pg__best">' + (s.best > 0 ? '최대 <b>' + s.best + '%</b>' : '') + (s.minMax ? ' · <em>' + manStr(s.minMax) + '부터</em>' : '') + '</span>' +
+          '<span class="pg__best">' + (s.best > 0 ? '최대 <b>' + s.best + '%</b>' : '') + (s.minMax ? (s.best > 0 ? ' · ' : '') + '<em>' + manStr(s.minMax) + '부터</em>' : '') + '</span>' +
           '<span class="pg__n">' + s.rs.length + '개 트림</span><span class="pg__chev" aria-hidden="true"></span>' +
         '</button>' +
         '<div class="pg__list"' + (open ? '' : ' hidden') + '>' + HEAD + s.rs.map(function(r){ return rowHTML(r, F.hit); }).join("") + '</div></div>';
